@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="orange-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL Importados | Sua loja de eletrônicos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#050505',
+                        cardBg: '#111111',
+                        accentOrange: '#ff6a00',
+                        accentPinterest: '#d2366d',
+                        accentWarmYellow: '#ff8c42',
+                        textMain: '#f0f0f0',
+                        textMuted: '#a0a0a0',
+                        borderSubtle: '#2a2a2a'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .glow-orange {
+            box-shadow: 0 0 60px -10px rgba(255, 106, 0, 0.3);
+        }
+        .glow-orange-sm {
+            box-shadow: 0 0 25px -5px rgba(255, 106, 0, 0.35);
+        }
+        .glass-card {
+            background: rgba(17, 17, 17, 0.85);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #ff8c42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6a00;
+        }
+
+        /* ANIMAÇÕES DE ENTRADA SUAVES E OTIMIZADAS */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px) scale(0.99);
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .view-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @keyframes fadeInSlide {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in-fast {
+            animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-anim {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .pulse-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-600 selection:text-white justify-between">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-neutral-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer group" onclick="mudarPagina('inicio')">
+                <img src="logo-dl-importados.png" alt="Logo" class="w-16 h-16 object-contain group-hover:scale-105 transition duration-300">
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <button id="nav-inicio" onclick="mudarPagina('inicio')" class="text-orange-500 font-semibold transition hover:text-orange-400">Início</button>
+                <button id="nav-catalogo" onclick="mudarPagina('catalogo')" class="hover:text-white transition">Catálogo</button>
+                <button id="nav-sobre" onclick="mudarPagina('sobre')" class="hover:text-white transition">Sobre</button>
+                <button id="nav-contato" onclick="mudarPagina('contato')" class="hover:text-white transition">Contato</button>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="glass-card hover:border-orange-500/50 px-5 py-2.5 rounded-full text-xs font-bold transition flex items-center space-x-2 glow-orange-sm hover:scale-105 duration-300">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span>Falar com o Vendedor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+
+        <!-- 1. INÍCIO (HOMEPAGE) -->
+        <section id="view-inicio" class="view-section active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[70vh]">
+                <div class="lg:col-span-7 space-y-6 animate-in-fast">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs font-semibold glow-orange-sm">
+                        <i class="fa-solid fa-bolt text-xs"></i>
+                        <span>Tecnologia de ponta, ao seu alcance</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+                        DL Importados <br>
+                        <span class="text-gradient">Sua loja de eletrônicos com os melhores preços!</span>
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-xl font-normal leading-relaxed">
+                        iPhones, Samsung, JBL, fones de ouvido e muito mais, com qualidade e atendimento especializado.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold px-7 py-3.5 rounded-xl transition flex items-center space-x-3 shadow-lg shadow-amber-500/20 hover:scale-105 duration-300">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Falar com o Vendedor</span>
+                        </a>
+                        <button onclick="mudarPagina('catalogo')" class="glass-card hover:border-orange-500/50 text-white font-semibold px-7 py-3.5 rounded-xl transition flex items-center space-x-3 hover:scale-105 duration-300">
+                            <i class="fa-solid fa-grid-2 text-orange-500"></i>
+                            <span>Ver Catálogo</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center relative animate-in-fast">
+                    <div class="absolute w-72 h-72 bg-orange-500/20 rounded-full blur-3xl -top-10 -right-10 pointer-events-none pulse-glow"></div>
+                    <div class="relative w-full max-w-md rounded-3xl glass-card p-6 glow-orange flex flex-col items-center justify-center floating-anim">
+                        <img src="iphone_laranja_frente_verso.png" alt="iPhone 17 Pro" class="w-full h-[380px] object-contain drop-shadow-2xl">
+                        <div class="absolute bottom-4 right-4 bg-neutral-900/90 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-orange-400 flex items-center space-x-1.5 shadow-lg">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Novo Lançamento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CATÁLOGO -->
+        <section id="view-catalogo" class="view-section">
+            <div class="space-y-8 animate-in-fast">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs font-semibold">
+                            <i class="fa-solid fa-grid-2 text-xs"></i>
+                            <span>Explore nosso catálogo</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Catálogo de Produtos</h2>
+                        <p class="text-gray-400 text-sm">Clique em um produto para ver os detalhes completos!</p>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="flex flex-wrap gap-2" id="categorias-filtro">
+                        <button onclick="filtrarProdutos('todos', event)" class="cat-btn bg-amber-400 text-neutral-950 font-bold px-4 py-2 rounded-full text-xs transition shadow">Todos</button>
+                        <button onclick="filtrarProdutos('iphones', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">iPhones</button>
+                        <button onclick="filtrarProdutos('samsung', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Samsung</button>
+                        <button onclick="filtrarProdutos('audio', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Áudio</button>
+                        <button onclick="filtrarProdutos('acessorios', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Acessórios</button>
+                        <button onclick="filtrarProdutos('caixas', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Caixas de Som</button>
+                    </div>
+                </div>
+
+                <!-- Grid de Produtos -->
+                <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+                    <!-- Cards inseridos dinamicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DETALHE DO PRODUTO (PÁGINA INDIVIDUAL) -->
+        <section id="view-detalhe" class="view-section">
+            <div class="space-y-6 animate-in-fast">
+                <button onclick="mudarPagina('catalogo')" class="glass-card hover:border-orange-500/50 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 transition flex items-center space-x-2 w-max">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Voltar ao Catálogo</span>
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Esquerda: Galeria de Fotos Interativa -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="glass-card p-6 rounded-3xl glow-orange flex items-center justify-center h-[420px] relative overflow-hidden">
+                            <img id="detalhe-img-principal" src="" alt="Produto" class="max-h-full max-w-full object-contain transition duration-500 hover:scale-105">
+                        </div>
+                        <!-- Miniaturas / Galeria secundária -->
+                        <div id="detalhe-miniaturas" class="flex items-center space-x-3 overflow-x-auto pb-2">
+                            <!-- Gerado dinamicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Direita: Informações e Especificações -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-2">
+                            <span id="detalhe-marca" class="text-orange-400 font-bold text-sm tracking-wide uppercase">Apple</span>
+                            <h1 id="detalhe-nome" class="text-3xl sm:text-4xl font-extrabold text-white">iPhone 17 Pro Max</h1>
+                            <p id="detalhe-sub" class="text-gray-400 text-sm font-medium">Desempenho e inovação em um só dispositivo.</p>
+                        </div>
+
+                        <p id="detalhe-descricao" class="text-gray-300 text-sm leading-relaxed glass-card p-5 rounded-2xl border border-neutral-800">
+                            O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional. Ideal para quem busca o máximo em tecnologia, velocidade e qualidade.
+                        </p>
+
+                        <!-- Destaques / Especificações -->
+                        <div id="detalhe-specs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
+                                <i class="fa-solid fa-microchip text-orange-400 text-base"></i>
+                                <span class="text-xs font-semibold text-gray-200">Processador de Alta Performance</span>
+                            </div>
+                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
+                                <i class="fa-solid fa-camera text-orange-400 text-base"></i>
+                                <span class="text-xs font-semibold text-gray-200">Câmera de nível profissional</span>
+                            </div>
+                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
+                                <i class="fa-solid fa-display text-orange-400 text-base"></i>
+                                <span class="text-xs font-semibold text-gray-200">Tela Super Retina XDR</span>
+                            </div>
+                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
+                                <i class="fa-solid fa-battery-full text-orange-400 text-base"></i>
+                                <span class="text-xs font-semibold text-gray-200">Bateria de longa duração</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex items-center justify-between">
+                            <div id="detalhe-preco-box">
+                                <span class="text-xs text-gray-400 block">Preço à vista</span>
+                                <span id="detalhe-preco" class="text-2xl font-extrabold text-orange-400">R$ 7.499,00</span>
+                            </div>
+                            <a id="detalhe-btn-zap" href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold px-7 py-3.5 rounded-xl transition flex items-center space-x-3 shadow-lg shadow-amber-500/20 hover:scale-105 duration-300">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Falar com o Vendedor</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SOBRE NÓS -->
+        <section id="view-sobre" class="view-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[70vh] animate-in-fast">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs font-semibold glow-orange-sm">
+                        <i class="fa-solid fa-circle-info text-xs"></i>
+                        <span>Sobre a DL Importados</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Tecnologia, qualidade e confiança <span class="text-gradient">em um só lugar.</span>
+                    </h2>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-xl font-normal leading-relaxed select-none">
+                        Somos uma loja especializada em eletrônicos, sempre trazendo os melhores produtos, preços incríveis e um atendimento de excelência. 
+                        <!-- Acesso Secreto Admin -->
+                        <span onclick="abrirAdminModal()" class="cursor-pointer text-transparent hover:text-orange-500/30 transition text-[8px] ml-1" title="Área Restrita Admin">⚙️</span>
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="inline-flex items-center space-x-3 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold px-7 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 hover:scale-105 duration-300">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Falar com o Vendedor</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md rounded-3xl glass-card p-6 glow-orange flex flex-col items-center justify-center floating-anim">
+                        <img src="reference-design.png" alt="Sobre DL Importados" class="w-full h-[380px] object-contain drop-shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTATO -->
+        <section id="view-contato" class="view-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[70vh] animate-in-fast">
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs font-semibold">
+                        <i class="fa-solid fa-headset text-xs"></i>
+                        <span>Entre em contato</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Fale Conosco</h2>
+                    <p class="text-gray-400 text-sm">Estamos prontos para atender você!</p>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="glass-card hover:border-emerald-500/50 p-4 rounded-2xl flex items-center space-x-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xl group-hover:scale-110 transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Chame-nos pelo WhatsApp</h4>
+                                <p class="text-gray-400 text-xs">Resposta rápida!</p>
+                            </div>
+                        </a>
+
+                        <div class="glass-card hover:border-pink-500/50 p-4 rounded-2xl flex items-center space-x-4 transition group cursor-pointer" onclick="window.open('https://www.instagram.com/dlimportadooficial/', '_blank')">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl group-hover:scale-110 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Acompanhe nosso Instagram</h4>
+                                <p class="text-gray-400 text-xs">@dlimportadooficial</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card hover:border-amber-500/50 p-4 rounded-2xl flex items-center space-x-4 transition group">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Visite nossa loja</h4>
+                                <p class="text-gray-400 text-xs">Confira pessoalmente em Caxias - MA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="glass-card p-8 rounded-3xl glow-orange space-y-6">
+                        <h3 class="text-xl font-bold text-white">Envie sua mensagem</h3>
+                        <form onsubmit="enviarMensagemContato(event)" class="space-y-4">
+                            <div>
+                                <input type="text" id="contato-nome" placeholder="Seu nome" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                            <div>
+                                <input type="text" id="contato-zap" placeholder="Seu WhatsApp" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
+                            </div>
+                            <div>
+                                <textarea id="contato-msg" rows="4" placeholder="Sua mensagem..." required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3.5 rounded-xl transition flex items-center justify-center space-x-2 shadow-lg shadow-amber-500/20 hover:scale-105 duration-300">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Enviar Mensagem</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE ADMINISTRAÇÃO -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl flex flex-col md:flex-row max-h-[90vh]">
+            
+            <!-- Sidebar do Admin -->
+            <div class="w-full md:w-64 bg-neutral-950/90 border-r border-neutral-800 p-6 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-user-gear text-amber-400 text-lg"></i>
+                            <span class="font-bold text-white text-sm">Painel Admin</span>
+                        </div>
+                    </div>
+                    <nav class="space-y-2 text-xs font-medium text-gray-400">
+                        <button class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30">
+                            <i class="fa-solid fa-box text-sm"></i>
+                            <span>Adicionar Produto</span>
+                        </button>
+                    </nav>
+                </div>
+                <button onclick="fecharAdminModal()" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-red-400 text-xs font-bold transition border border-neutral-800">
+                    <i class="fa-solid fa-xmark"></i>
+                    <span>Fechar Painel</span>
+                </button>
+            </div>
+
+            <!-- Conteúdo Principal do Admin -->
+            <div class="flex-grow p-8 overflow-y-auto space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Adicionar Produto</h2>
+                    <p class="text-gray-400 text-xs">Preencha as informações do produto abaixo para exibi-lo no catálogo.</p>
+                </div>
+
+                <form onsubmit="cadastrarNovoProduto(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Nome do Produto</label>
+                                <input type="text" id="admin-nome" placeholder="Ex: iPhone 17 Pro Max" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Marca</label>
+                                <div class="flex space-x-2">
+                                    <select id="admin-marca" onchange="verificarOutraMarca(this)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                        <option value="Apple">Apple</option>
+                                        <option value="Samsung">Samsung</option>
+                                        <option value="JBL">JBL</option>
+                                        <option value="Xiaomi">Xiaomi</option>
+                                        <option value="outro">+ Adicionar nova marca...</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="admin-marca-nova" placeholder="Digite a nova marca" style="display:none;" class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Categoria</label>
+                                <select id="admin-categoria" onchange="verificarOutraCategoria(this)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                    <option value="iphones">iPhones</option>
+                                    <option value="samsung">Samsung</option>
+                                    <option value="audio">Áudio</option>
+                                    <option value="acessorios">Acessórios</option>
+                                    <option value="caixas">Caixas de Som</option>
+                                    <option value="outro">+ Adicionar nova categoria...</option>
+                                </select>
+                                <input type="text" id="admin-categoria-nova" placeholder="Digite a nova categoria" style="display:none;" class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-xs font-semibold text-gray-400">Preço (R$)</label>
+                                    <label class="flex items-center space-x-1 cursor-pointer">
+                                        <input type="checkbox" id="admin-exibir-preco" checked onchange="togglePrecoInput(this)" class="accent-orange-500 w-3 h-3">
+                                        <span class="text-[10px] text-gray-400">Mostrar preço</span>
+                                    </label>
+                                </div>
+                                <input type="number" step="0.01" id="admin-preco" placeholder="7499.00" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Descrição</label>
+                            <textarea id="admin-desc" rows="3" placeholder="Descreva o produto em detalhes..." required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Imagens do Produto (Selecione do seu computador ou digite/cole os nomes)</label>
+                            <input type="file" id="admin-file-input" multiple accept="image/*" onchange="tratarUploadFotos(event)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-neutral-950 hover:file:bg-amber-300 cursor-pointer">
+                            <input type="text" id="admin-imgs" placeholder="iphone_laranja_frente_verso.png ou fotos carregadas" required class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+
+                        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20">
+                            <i class="fa-solid fa-plus text-xs mr-2"></i> Adicionar Produto ao Catálogo
+                        </button>
+                    </div>
+
+                    <!-- Pré-visualização -->
+                    <div class="lg:col-span-4">
+                        <label class="block text-xs font-semibold text-gray-400 mb-2">Pré-visualização</label>
+                        <div class="glass-card p-4 rounded-2xl border border-neutral-800 flex flex-col items-center justify-center space-y-3">
+                            <div class="h-40 flex items-center justify-center">
+                                <img id="admin-preview-img" src="iphone_laranja_frente_verso.png" alt="Preview" class="max-h-full object-contain">
+                            </div>
+                            <div class="text-center">
+                                <span id="admin-preview-nome" class="font-bold text-white text-sm block">iPhone 17 Pro Max</span>
+                                <span id="admin-preview-preco" class="text-orange-400 font-extrabold text-xs">R$ 7.499,00</span>
+                            </div>
+                            <span class="text-[10px] text-gray-500">Seu produto aparecerá assim no catálogo</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER / RODAPÉ -->
+    <footer class="border-t border-neutral-900 bg-[#050505] py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <img src="logo-dl-importados.png" alt="Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <h5 class="font-bold text-sm text-white">DL Importados</h5>
+                    <p class="text-gray-500 text-xs">Sua loja de eletrônicos em Caxias - MA</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-400 text-lg">
+                <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="hover:text-amber-400 transition" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/dlimportadooficial/" target="_blank" class="hover:text-amber-400 transition" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const produtosIniciais = [
+            { 
+                id: 1, 
+                nome: "iPhone 17 Pro Max", 
+                marca: "Apple", 
+                categoria: "iphones", 
+                preco: 7499, 
+                exibirPreco: true,
+                imagens: ["iphone_laranja_frente_verso.png", "iphone_prata_roxo.png", "iphone_grafite.png", "samsung_azul.png"], 
+                descricao: "O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional. Ideal para quem busca o máximo em tecnologia, velocidade e qualidade." 
+            },
+            { 
+                id: 2, 
+                nome: "iPhone 15", 
+                marca: "Apple", 
+                categoria: "iphones", 
+                preco: 4899, 
+                exibirPreco: true,
+                imagens: ["iphone_grafite.png", "iphone_prata_roxo.png", "iphone_laranja_frente_verso.png"], 
+                descricao: "128GB • Preto com acabamento fosco premium, chip A16 Bionic e ilha dinâmica." 
+            },
+            { 
+                id: 3, 
+                nome: "Samsung Galaxy S24", 
+                marca: "Samsung", 
+                categoria: "samsung", 
+                preco: 4599, 
+                exibirPreco: true,
+                imagens: ["samsung_azul.png", "smartwatch.png"], 
+                descricao: "256GB • Galaxy AI integrado para traduções em tempo real e fotos incríveis." 
+            },
+            { 
+                id: 4, 
+                nome: "JBL Charge 5", 
+                marca: "JBL", 
+                categoria: "caixas", 
+                preco: 899, 
+                exibirPreco: true,
+                imagens: ["caixa_som_portatil.png", "caixa_som_compacta.png"], 
+                descricao: "Som potente para curtir em qualquer lugar com bateria de longa duração e prova d'água." 
+            },
+            { 
+                id: 5, 
+                nome: "AirPods Pro 2", 
+                marca: "Apple", 
+                categoria: "audio", 
+                preco: 1599, 
+                exibirPreco: true,
+                imagens: ["fone_sem_fio_branco.png", "smartwatch.png"], 
+                descricao: "Cancelamento ativo de ruído, áudio espacial personalizado e estojo com alto-falante." 
+            },
+            { 
+                id: 6, 
+                nome: "JBL Flip 6", 
+                marca: "JBL", 
+                categoria: "caixas", 
+                preco: 699, 
+                exibirPreco: true,
+                imagens: ["caixa_som_compacta.png", "caixa_som_portatil.png"], 
+                descricao: "Som incrível e compacto para acompanhar você em todas as aventuras." 
+            },
+            { 
+                id: 7, 
+                nome: "Smartwatch Series 9", 
+                marca: "Apple", 
+                categoria: "acessorios", 
+                preco: 499, 
+                exibirPreco: true,
+                imagens: ["smartwatch.png", "fone_sem_fio_branco.png"], 
+                descricao: "GPS integrado, tela avançada de alta luminosidade e monitoramento completo de saúde." 
+            },
+            { 
+                id: 8, 
+                nome: "Carregador Turbo", 
+                marca: "Apple", 
+                categoria: "acessorios", 
+                preco: 149, 
+                exibirPreco: true,
+                imagens: ["carregador_usb_c.png"], 
+                descricao: "Carregador rápido USB-C 20W original com proteção contra superaquecimento." 
+            }
+        ];
+
+        let produtosGlobais = [...produtosIniciais];
+
+        function mudarPagina(pagina) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const alvo = document.getElementById('view-' + pagina);
+            if(alvo) {
+                alvo.classList.add('active');
+            }
+
+            ['inicio', 'catalogo', 'sobre', 'contato'].forEach(p => {
+                const btn = document.getElementById('nav-' + p);
+                if(btn) {
+                    if(p === pagina) {
+                        btn.className = "text-orange-500 font-semibold transition hover:text-orange-400";
+                    } else {
+                        btn.className = "hover:text-white transition";
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderizarProdutos(lista) {
+            const grid = document.getElementById('grid-produtos');
+            if(!grid) return;
+            grid.innerHTML = lista.map((p, i) => `
+                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-orange-500/40 transition group cursor-pointer animate-in-fast" style="animation-delay: ${i * 0.05}s;" onclick="abrirDetalheProduto(${p.id})">
+                    <div class="h-48 flex items-center justify-center p-2 relative overflow-hidden">
+                        <img src="${p.imagens[0]}" alt="${p.nome}" class="max-h-full object-contain group-hover:scale-110 transition duration-500">
+                        ${p.imagens.length > 1 ? '<span class="absolute bottom-2 right-2 bg-neutral-900/80 text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-neutral-800"><i class="fa-solid fa-images mr-1"></i>+' + (p.imagens.length - 1) + '</span>' : ''}
+                    </div>
+                    <div class="space-y-3 pt-4">
+                        <div>
+                            <span class="text-xs text-orange-400 font-bold uppercase tracking-wider">${p.marca}</span>
+                            <h4 class="font-bold text-white text-base group-hover:text-orange-300 transition">${p.nome}</h4>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            ${p.exibirPreco !== false ? `<span class="text-orange-400 font-extrabold text-lg">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>` : `<span class="text-gray-400 font-semibold text-xs italic">Preço sob consulta</span>`}
+                        </div>
+                        <div class="flex items-center space-x-2 pt-1">
+                            <button onclick="event.stopPropagation(); abrirDetalheProduto(${p.id})" class="w-full bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-800 hover:border-orange-500/50 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-eye text-orange-400"></i>
+                                <span>Ver Detalhes</span>
+                            </button>
+                            <a href="https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent('Olá! Gostaria de consultar sobre o produto: ' + p.nome)}" target="_blank" onclick="event.stopPropagation()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 p-2.5 rounded-xl transition flex items-center justify-center">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrarProdutos(cat, event) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition";
+            });
+            if(event && event.target) {
+                event.target.className = "cat-btn bg-amber-400 text-neutral-950 font-bold px-4 py-2 rounded-full text-xs transition shadow";
+            }
+
+            if(cat === 'todos') {
+                renderizarProdutos(produtosGlobais);
+            } else {
+                renderizarProdutos(produtosGlobais.filter(p => p.categoria === cat));
+            }
+        }
+
+        function abrirDetalheProduto(id) {
+            const produto = produtosGlobais.find(p => p.id === id);
+            if(!produto) return;
+
+            document.getElementById('detalhe-marca').innerText = produto.marca;
+            document.getElementById('detalhe-nome').innerText = produto.nome;
+            document.getElementById('detalhe-sub').innerText = produto.descricao.substring(0, 70) + '...';
+            document.getElementById('detalhe-descricao').innerText = produto.descricao;
+            
+            const precoBox = document.getElementById('detalhe-preco-box');
+            if (produto.exibirPreco !== false) {
+                precoBox.innerHTML = `
+                    <span class="text-xs text-gray-400 block">Preço à vista</span>
+                    <span id="detalhe-preco" class="text-2xl font-extrabold text-orange-400">R$ ${Number(produto.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>
+                `;
+            } else {
+                precoBox.innerHTML = `
+                    <span class="text-xs text-gray-400 block">Disponibilidade</span>
+                    <span id="detalhe-preco" class="text-lg font-bold text-gray-300 italic">Consulte o preço</span>
+                `;
+            }
+
+            document.getElementById('detalhe-btn-zap').href = `https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent('Olá! Gostaria de consultar sobre o produto: ' + produto.nome)}`;
+
+            // Imagem Principal
+            const imgPrincipal = document.getElementById('detalhe-img-principal');
+            imgPrincipal.src = produto.imagens[0];
+
+            // Miniaturas
+            const miniContainer = document.getElementById('detalhe-miniaturas');
+            miniContainer.innerHTML = produto.imagens.map((img, idx) => `
+                <div onclick="trocarImagemPrincipal('${img}', this)" class="w-20 h-20 rounded-2xl glass-card border ${idx === 0 ? 'border-orange-500 glow-orange-sm' : 'border-neutral-800'} p-2 flex items-center justify-center cursor-pointer transition hover:scale-105">
+                    <img src="${img}" alt="Miniatura" class="max-h-full max-w-full object-contain">
+                </div>
+            `).join('');
+
+            mudarPagina('detalhe');
+        }
+
+        function trocarImagemPrincipal(url, el) {
+            document.getElementById('detalhe-img-principal').src = url;
+            document.querySelectorAll('#detalhe-miniaturas > div').forEach(d => {
+                d.className = "w-20 h-20 rounded-2xl glass-card border border-neutral-800 p-2 flex items-center justify-center cursor-pointer transition hover:scale-105";
+            });
+            el.className = "w-20 h-20 rounded-2xl glass-card border border-orange-500 glow-orange-sm p-2 flex items-center justify-center cursor-pointer transition hover:scale-105";
+        }
+
+        function verificarOutraMarca(select) {
+            const inputNova = document.getElementById('admin-marca-nova');
+            if (select.value === 'outro') {
+                inputNova.style.display = 'block';
+                inputNova.required = true;
+                inputNova.focus();
+            } else {
+                inputNova.style.display = 'none';
+                inputNova.required = false;
+            }
+        }
+
+        function verificarOutraCategoria(select) {
+            const inputNova = document.getElementById('admin-categoria-nova');
+            if (select.value === 'outro') {
+                inputNova.style.display = 'block';
+                inputNova.required = true;
+                inputNova.focus();
+            } else {
+                inputNova.style.display = 'none';
+                inputNova.required = false;
+            }
+        }
+
+        function togglePrecoInput(checkbox) {
+            const precoInput = document.getElementById('admin-preco');
+            if (checkbox.checked) {
+                precoInput.disabled = false;
+                precoInput.required = true;
+                precoInput.style.opacity = '1';
+            } else {
+                precoInput.disabled = true;
+                precoInput.required = false;
+                precoInput.value = '';
+                precoInput.style.opacity = '0.4';
+            }
+        }
+
+        function tratarUploadFotos(event) {
+            const files = event.target.files;
+            if (files && files.length > 0) {
+                let fileNames = [];
+                for (let i = 0; i < files.length; i++) {
+                    fileNames.push(files[i].name);
+                }
+                document.getElementById('admin-imgs').value = fileNames.join(', ');
+                document.getElementById('admin-preview-img').src = files[0].name;
+            }
+        }
+
+        function abrirAdminModal() {
+            const senha = prompt("Digite a senha de administrador:");
+            if (senha === "dl1234") {
+                document.getElementById('admin-modal').classList.remove('hidden');
+                document.getElementById('admin-modal').classList.add('flex');
+            } else if (senha !== null) {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function fecharAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            document.getElementById('admin-modal').classList.remove('flex');
+        }
+
+        function cadastrarNovoProduto(e) {
+            e.preventDefault();
+            const nome = document.getElementById('admin-nome').value;
+            
+            let marca = document.getElementById('admin-marca').value;
+            if (marca === 'outro') {
+                marca = document.getElementById('admin-marca-nova').value.trim();
+                const selectMarca = document.getElementById('admin-marca');
+                const opt = document.createElement('option');
+                opt.value = marca.toLowerCase();
+                opt.innerText = marca;
+                selectMarca.insertBefore(opt, selectMarca.lastElementChild);
+                selectMarca.value = opt.value;
+                document.getElementById('admin-marca-nova').style.display = 'none';
+            }
+
+            let categoria = document.getElementById('admin-categoria').value;
+            if (categoria === 'outro') {
+                categoria = document.getElementById('admin-categoria-nova').value.trim().toLowerCase().replace(/\s+/g, '-');
+                const catNomeOriginal = document.getElementById('admin-categoria-nova').value.trim();
+                const selectCat = document.getElementById('admin-categoria');
+                const opt = document.createElement('option');
+                opt.value = categoria;
+                opt.innerText = catNomeOriginal;
+                selectCat.insertBefore(opt, selectCat.lastElementChild);
+                selectCat.value = categoria;
+                document.getElementById('admin-categoria-nova').style.display = 'none';
+
+                const filtroContainer = document.getElementById('categorias-filtro');
+                const filtroBtn = document.createElement('button');
+                filtroBtn.onclick = (ev) => filtrarProdutos(categoria, ev);
+                filtroBtn.className = "cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition";
+                filtroBtn.innerText = catNomeOriginal;
+                filtroContainer.appendChild(filtroBtn);
+            }
+
+            const exibirPreco = document.getElementById('admin-exibir-preco').checked;
+            const preco = exibirPreco ? parseFloat(document.getElementById('admin-preco').value) : 0;
+            const descricao = document.getElementById('admin-desc').value;
+            const imgsInput = document.getElementById('admin-imgs').value;
+            const imagens = imgsInput ? imgsInput.split(',').map(s => s.trim()) : ['iphone_laranja_frente_verso.png'];
+
+            const novoProduto = {
+                id: Date.now(),
+                nome,
+                marca,
+                categoria,
+                preco,
+                exibirPreco,
+                imagens,
+                descricao
+            };
+
+            produtosGlobais.unshift(novoProduto);
+            renderizarProdutos(produtosGlobais);
+            fecharAdminModal();
+            alert('Produto adicionado com sucesso ao catálogo!');
+        }
+
+        function enviarMensagemContato(e) {
+            e.preventDefault();
+            const nome = document.getElementById('contato-nome').value;
+            const zap = document.getElementById('contato-zap').value;
+            const msg = document.getElementById('contato-msg').value;
+
+            const texto = `Olá! Meu nome é ${nome} (WhatsApp: ${zap}). Mensagem: ${msg}`;
+            window.open('https://api.whatsapp.com/send?phone=5599981958790&text=' + encodeURIComponent(texto), '_blank');
+        }
+
+        // Verificar URL personalizada para Admin (ex: #admin ou ?admin=true)
+        window.addEventListener('DOMContentLoaded', () => {
+            renderizarProdutos(produtosGlobais);
+
+            const hash = window.location.hash;
+            const params = new URLSearchParams(window.location.search);
+            if (hash === '#admin' || params.get('admin') === 'true') {
+                setTimeout(() => {
+                    const senha = prompt("URL de Admin detectada. Digite a senha de administrador:");
+                    if (senha === "dl1234") {
+                        document.getElementById('admin-modal').classList.remove('hidden');
+                        document.getElementById('admin-modal').classList.add('flex');
+                    } else if (senha !== null) {
+                        alert("Senha incorreta!");
+                    }
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="orange-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL Importados | iPhones, Xiaomi e EletrÃ´nicos em Caxias - MA</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bg-dark: '#0d0d0d',
+                        card-bg: '#1a1a1a',
+                        accent-vibrant: '#ff6b35',
+                        accent-vibrant-hover: '#e65a2d',
+                        accent-warm-yellow: '#ff8c42',
+                        text-main: '#f0f0f0',
+                        text-muted: '#a0a0a0',
+                        border-subtle: '#2a2a2a'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --accent-vibrant: #ff6b35;
+            --accent-vibrant-hover: #e65a2d;
+            --accent-warm-yellow: '#ff8c42';
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0a0;
+            --border-color: #2a2a2a;
+        }
+        
+        * { box-sizing: border-touch; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-primary); 
+            color: var(--text-primary); 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        .orange-theme { 
+            --tw-theme-primary: #ff6b35; 
+        }
+        
+        /* Skeleton Loader Animations */
+        @keyframes skeleton-loading {
+            0% { background-position: 200% center; }
+            100% { background-position: -100% center; }
+        }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* Product Card Hover Animation */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-6px) scale(1.01);
+        }
+        
+        /* 3D iPhone Rotation Effect */
+        .iphone-3d-container {
+            perspective: 1000px;
+            height: 400px;
+        }
+        
+        .iphone-3d-card {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        .iphone-3d-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        /* Scroll-based rotation */
+        .scroll-rotation {
+            transition: transform 0.1s ease-out;
+        }
+        
+        /* Focus States */
+        .focus-visible:focus-visible {
+            outline: 2px solid var(--accent-vibrant);
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0ms !important;
+                transition-duration: 0ms !important;
+            }
+            .iphone-3d-container {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-bg-dark/80 backdrop-blur-md border-b border-border-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo with Moon Icon -->
+            <div class="flex items-center space-x-3">
+                <!-- Moon icon/placeholder - replace with your image by changing the src -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-orange-500 flex items-center justify-center shadow-2xl shadow-orange-500/20 relative">
+                    <span class="text-xl font-bold text-white">DL</span>
+                    <!-- Lua placeholder - substitua o src pelo seu arquivo de lua -->
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 10 16A8 8 0 0 1 8 0zm.707 5.95l-2.142 2.143a.75.75 0 0 0 .058 1.182l3.274 1.968L11.95 13.5l1.758-3.508a.75.75 0 1 0-1.07-1.05l-3.187 1.893-1.95-3.866a.75.75 0 0 0-1.088-.038L5.058 3.35l1.808-3.585a.75.75 0 1 0-1.07-1.05l-3.186-1.893L2.09 1.55a.75.75 0 0 0-.155 1.17l3.028 1.886L.414 9.05l1.758 3.508a.75.75 0 0 0 .058 1.182l3.274-1.968L4.05 13.5l-1.758 3.508a.75.75 0 1 0 1.07 1.05l3.187-1.893 1.95 3.866a.75.75 0 0 0 1.088.038l3.392-1.835 1.808 3.585a.75.75 0 1 0 1.07 1.05l3.186 1.893L13.91 14.45l1.758-3.508a.75.75 0 0 0-.058-1.182l-3.274 1.968L15.95 13.5l-1.758-3.508a.75.75 0 1 0 1.07-1.05l3.187-1.893 1.95-3.866a.75.75 0 0 0 1.088.038l3.392-1.835-1.808 3.585a.75.75 0 1 0 1.07 1.05l3.186 1.893L15.91 14.45l-1.758 3.508a.75.75 0 0 0-.058 1.182l-3.274-1.968L13.95 13.5l1.758 3.508z'/%3E%3C/svg%3E" alt="Lua" class="moon-icon text-orange-200 text-xs">
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-white to-orange-400 bg-clip-text text-transparent">DL IMPORTADOS</span>
+                    <span class="block text-xs text-orange-400 font-medium tracking-widest uppercase">Caxias - MA</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#catalogo" class="text-orange-400 hover:text-white transition">CatÃ¡logo</a>
+                <a href="#sobre" class="text-orange-400 hover:text-white transition">A Loja</a>
+                <a href="#localizacao" class="text-orange-400 hover:text-white transition">EndereÃ§o</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button onclick="abrirAdminModal()" class="text-xs bg-bg-card border border-border-subtle hover:border-orange-500 px-3 py-2 rounded-lg text-orange-400 hover:text-white transition flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-orange-400"></i>
+                    <span>Painel Admin</span>
+                </button>
+                <a href="https://wa.me/5599999999999?text=OlÃ¡!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-lg shadow-orange-600/20 flex items-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with 3D iPhone -->
+    <section class="relative py-24 lg:py-32 overflow-hidden min-h-[600px] flex items-center">
+        <div class="absolute inset-0 bg-gradient-to-b from-bg-dark to-transparent"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,107,53,0.15),transparent_50%)]"></div>
+        
+        <!-- 3D iPhone Model -->
+        <div class="iphone-3d-container absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-/2 lg:left-1/4 max-w-[300px] z-10">
+            <div id="iphone-3d-card" class="iphone-3d-card bg-bg-card rounded-2xl shadow-2xl relative overflow-hidden transform gpu">
+                <!-- Front face -->
+                <div class="absolute front side-full w-full h-full bg-gradient-to-br from-orange-500/20 to-orange-400/20 border-2 border-orange-500/50 flex items-center justify-center">
+                    <div class="text-center">
+                        <h3 class="text-3xl font-bold text-orange-400">iPhone 17 Pro</h3>
+                        <p class="text-white mt-2">Nova GeraÃ§Ã£o</p>
+                    </div>
+                </div>
+                <!-- Back face (simulated) -->
+                <div class="absolute back side-back w-full h-full bg-gradient-to-tr from-black to-orange-900 flex items-center justify-center text-white text-center">
+                    <p class="max-w-md mx-auto">Modelo Premium</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center lg:text-left flex flex-col lg:flex-row items-center justify-between">
+            <div class="lg:w-1/2 mb-12 lg:mb-0 animate-fade-in-up">
+                <div class="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full text-orange-400 text-xs font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-skeleton"></span>
+                    <span>Loja FÃ­sica em Caxias - MA &bull; Produtos Originais</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Tecnologia de Ponta ao seu Alcance.
+                </h1>
+                <p class="text-orange-400 text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                    Smartphones Apple, Xiaomi, caixas de som JBL e acessÃ³rios com os melhores preÃ§os da regiÃ£o. Atendimento Ã¡gil direto pelo WhatsApp.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#catalogo" class="w-full sm:w-auto bg-orange-600 hover:bg-orange-500 text-white font-semibold px-8 py-4 rounded-xl transition shadow-lg shadow-orange-600/30 text-center">
+                        Ver CatÃ¡logo Completo
+                    </a>
+                    <a href="https://www.instagram.com/dlimportadooficial/" target="_blank" class="w-full sm:w-auto bg-bg-card border border-border-subtle hover:border-orange-500 text-orange-400 font-semibold px-8 py-4 rounded-xl transition text-center flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-instagram text-orange-500"></i>
+                        <span>@dlimportadooficial</span>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 w-full max-w-md lg:max-w-lg animate-fade-in-up" style="transition-delay: 0.2s;">
+                <div class="bg-bg-card border border-border-subtle p-6 rounded-3xl shadow-2xl relative">
+                    <div class="absolute -top-3 -right-3 bg-orange-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        Destaque
+                    </div>
+                    <img id="hero-image" src="https://images.unsplash.com/photo-1606652393564-3d1291f78c7d" alt="iPhone 15 Pro" class="w-full h-[350px] object-cover rounded-3xl mb-4">
+                    <h3 id="hero-title" class="text-2xl font-bold mb-1">iPhone 15 Pro Max</h3>
+                    <p id="hero-desc" class="text-orange-400 text-sm mb-4">Lacrado, 256GB, Cor TitÃ¢nio Natural</p>
+                    <div class="flex items-center justify-between">
+                        <span id="hero-price" class="text-3xl font-black text-orange-600">R$ 7.499,00</span>
+                        <button onclick="comercializarProduto('iPhone 15 Pro Max', 'R$ 7.499,00')" class="btn-accent bg-orange-600 hover:bg-orange-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Pedir no WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skeleton Loading Section -->
+    <div id="skeleton-loader" class="fixed inset-0 z-50 hidden bg-bg-dark">
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-6 bg-bg-card rounded-full animate-skeleton"></div>
+        <div class="absolute bottom-1/3 left-1/3 w-32 h-3 bg-bg-card rounded animate-skeleton" style="width: 32px; height: 32px;"></div>
+        <div class="absolute bottom-1/3 right-1/3 w-24 h-3 bg-bg-card rounded animate-skeleton" style="width: 24px; height: 32px;"></div>
+    </div>
+
+    <!-- CatÃ¡logo -->
+    <section id="catalogo" class="py-24 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 animate-fade-in-up" style="transition-delay: 0.1s;">
+                <div>
+                    <h2 class="text-3xl font-extrabold tracking-tight mb-2">CatÃ¡logo em Destaque</h2>
+                    <p class="text-orange-400 text-sm">Escolha seu produto e tire suas dÃºvidas direto com um atendente.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4 md:mt-0" id="categorias-filtro">
+                    <button onclick="filtrarCategoria('todos')" class="cat-btn active bg-orange-600 text-white px-4 py-2 rounded-xl text-xs font-semibold transition">Todos</button>
+                    <button onclick="filtrarCategoria('Smartphones')" class="cat-btn bg-bg-card border border-border-subtle hover:border-orange-500 text-orange-400 px-4 py-2 rounded-xl text-xs font-semibold transition">Smartphones</button>
+                    <button onclick="filtrarCategoria('Ãudio')" class="cat-btn bg-bg-card border border-border-subtle hover:border-orange-500 text-orange-400 px-4 py-2 rounded-xl text-xs font-semibold transition">Ãudio & Som</button>
+                </div>
+            </div>
+
+            <div id="produtos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Produtos injetados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a Loja -->
+    <section id="sobre" class="py-16 bg-bg-dark border-t border-border-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-orange-500 font-semibold text-xs uppercase tracking-widest">ConfianÃ§a e Credibilidade</span>
+                <h3 class="text-3xl font-extrabold mt-2 mb-4">Por que comprar na DL Importados?</h3>
+                <p class="text-orange-400 text-sm mb-6 leading-relaxed">
+                    Somos referÃªncia em eletrÃ´nicos e smartphones em Caxias e regiÃ£o. Trabalhamos apenas com produtos originais, lacrados e com garantia para garantir a melhor experiÃªncia.
+                </p>
+            </div>
+            <div id="localizacao" class="bg-bg-card border border-border-subtle p-8 rounded-3xl">
+                <h4 class="text-xl font-bold mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-location-dot text-orange-500"></i>
+                    <span>Nossa LocalizaÃ§Ã£o</span>
+                </h4>
+                <p class="text-orange-400 text-sm mb-6">
+                    Atendimento presencial e suporte em Caxias - MA. Venha nos fazer uma visita ou peÃ§a com entrega rÃ¡pida!
+                </p>
+                <div class="border-t border-border-subtle pt-6 flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs text-orange-400">Instagram Oficial</span>
+                        <a href="https://www.instagram.com/dlimportadooficial/" target="_blank" class="font-semibold text-orange-500 hover:underline text-sm">@dlimportadooficial</a>
+                    </div>
+                    <a href="https://wa.me/5599999999999" target="_blank" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition">
+                        Falar com Atendente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bg-dark border-t border-border-subtle py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-orange-400">
+            <p>&copy; 2026 DL Importados. Todos os direitos reservados.</p>
+            <p class="mt-2 sm:mt-0">Desenvolvido com tecnologia de ponta para Caxias - MA</p>
+        </div>
+    </footer>
+
+    <!-- MODAL ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-bg-dark/95 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-bg-card border border-border-subtle w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="fecharAdminModal()" class="absolute top-6 right-6 text-orange-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="admin-login-view">
+                <h3 class="text-xl font-bold mb-2">Painel Administrativo</h3>
+                <p class="text-orange-400 text-sm mb-6">Digite a senha para gerenciar o estoque da loja.</p>
+                <form onsubmit="fazerLoginAdmin(event)" class="space-y-4">
+                    <input type="password" id="admin-senha" required class="w-full bg-bg-card border border-border-subtle rounded-xl px-4 py-3 text-sm text-white focus:border-orange-600 focus:outline-none" placeholder="Digite a senha...">
+                    <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold py-3 rounded-xl transition text-sm">
+                        Entrar no Painel
+                    </button>
+                </form>
+            </div>
+
+            <div id="admin-dashboard-view" class="hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold">Gerenciamento de Estoque</h3>
+                        <p class="text-orange-400 text-xs">Adicione ou remova produtos da vitrine.</p>
+                    </div>
+                    <button onclick="sairAdmin()" class="text-xs bg-bg-card hover:bg-bg-card text-orange-500 px-3 py-1.5 rounded-lg border border-border-subtle transition">
+                        Sair
+                    </button>
+                </div>
+
+                <form onsubmit="cadastrarProduto(event)" class="bg-bg-card/50 border border-border-subtle p-4 rounded-2xl mb-8 space-y-4">
+                    <h4 class="font-semibold text-sm text-orange-500">Cadastrar Novo Produto</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="prod-nome" required class="w-full bg-bg-card border border-border-subtle rounded-xl px-3 py-2 text-sm text-white focus:border-orange-600 focus:outline-none" placeholder="Ex: Xiaomi Redmi Note 13">
+                        <select id="prod-categoria" class="w-full bg-bg-card border border-border-subtle rounded-xl px-3 py-2 text-sm text-white focus:border-orange-600 focus:outline-none">
+                            <option value="Smartphones">Smartphones</option>
+                            <option value="Ãudio">Ãudio & Som</option>
+                        </select>
+                        <input type="number" step="0.01" id="prod-preco" required class="w-full bg-bg-card border border-border-subtle rounded-xl px-3 py-2 text-sm text-white focus:border-orange-600 focus:outline-none" placeholder="1500.00">
+                        <input type="url" id="prod-img" required class="w-full bg-bg-card border border-border-subtle rounded-xl px-3 py-2 text-sm text-white focus:border-orange-600 focus:outline-none" placeholder="https://...">
+                    </div>
+                    <input type="text" id="prod-desc" required class="w-full bg-bg-card border border-border-subtle rounded-xl px-3 py-2 text-sm text-white focus:border-orange-600 focus:outline-none" placeholder="Ex: 8GB RAM, 256GB, Lacrado">
+                    <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+                        Salvar Produto na API
+                    </button>
+                </form>
+
+                <h4 class="font-semibold text-sm mb-4 text-orange-500">Produtos Cadastrados</h4>
+                <div id="admin-produtos-lista" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                    <!-- Lista injetada via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        // Skeleton loader CSS injection
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes skeleton-loading {
+                0% { background-position: 200% center; }
+                100% { background-position: -100% center; }
+            }
+            @keyframes fade-in-up {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .skeleton-animation {
+                animation: skeleton-loading 1.5s ease-in-out infinite;
+            }
+            .fade-in-animation {
+                animation: fade-in-up 0.6s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 3D iPhone Scroll Rotation
+        window.addEventListener('scroll', function() {
+            const iPhoneCard = document.getElementById('iphone-3d-card');
+            const scrollPosition = window.scrollY;
+            const maxScroll = 500; // Maximum scroll distance for full rotation
+            const rotateRatio = scrollPosition / maxScroll;
+            const rotateAngle = rotateRatio * 45; // 45 degrees max rotation
+            
+            // Apply rotation based on scroll
+            iPhoneCard.style.transform = `rotateY(${rotateAngle}deg)`;
+        });
+
+        const API_URL = 'http://localhost:8080/api/produtos';
+        let produtosGlobais = [];
+        let categoriaAtual = 'todos';
+        let isAdminLogado = false;
+
+        async function carregarProdutos() {
+            // Show skeleton loader
+            document.getElementById('skeleton-loader').classList.remove('hidden');
+            
+            try {
+                const res = await fetch(API_URL);
+                produtosGlobais = await res.json();
+                document.getElementById('skeleton-loader').classList.add('hidden');
+                renderizarProdutos();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('skeleton-loader').classList.add('hidden');
+                document.getElementById('produtos-grid').innerHTML = `
+                    <div class="col-span-full text-center py-12 text-orange-400 bg-bg-card/50 rounded-2xl border border-border-subtle">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2"></i>
+                        <p class="font-semibold">Erro ao conectar com a API.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderizarProdutos() {
+            const grid = document.getElementById('produtos-grid');
+            const filtrados = categoriaAtual === 'todos' ? produtosGlobais : produtosGlobais.filter(p => p.categoria === categoriaAtual);
+
+            if (filtrados.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-orange-400">Nenhum produto encontrado.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtrados.map((p, index) => `
+                <div class="product-card bg-bg-card border border-border-subtle rounded-2xl p-4 flex flex-col justify-between group" style="animation: fade-in-up 0.4s ease-out ${index * 0.1}s forwards;">
+                    <div class="relative overflow-hidden rounded-2xl mb-3 bg-bg-card h-[200px]">
+                        <img src="${p.imagemUrl}" alt="${p.nome}" class="w-full h-full object-cover rounded-xl group-hover:transform group-hover:scale-105 transition duration-500 object-cover">
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 line-clamp-2">${p.nome}</h3>
+                        <p class="text-orange-400 text-xs mb-2 line-clamp-1">${p.descricao || ''}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-lg font-black text-orange-600">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>
+                        <button onclick="comercializarProduto('${p.nome.replace(/'/g, "\\'")}', 'R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}')" class="btn-accent bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center space-x-1.5 shadow-lg shadow-orange-600/20">
+                            <i class="fa-brands fa-whatsapp text-xs"></i>
+                            <span>Pedir no WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrarCategoria(cat) {
+            categoriaAtual = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-600', 'text-white');
+                btn.classList.add('bg-bg-card', 'border', 'border-border-subtle', 'text-orange-400');
+            });
+            event.target.classList.remove('bg-bg-card', 'border', 'border-border-subtle', 'text-orange-400');
+            event.target.classList.add('bg-orange-600', 'text-white');
+            renderizarProdutos();
+        }
+
+        function comercializarProduto(nome, preco) {
+            const numeroWhatsApp = "5599999999999";
+            const texto = encodeURIComponent(`OlÃ¡! Vi o produto *${nome}* (${preco}) no site da DL Importados e gostaria de tirar dÃºvidas e negociar.`);
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${texto}`, '_blank');
+        }
+
+        function abrirAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            document.getElementById('admin-modal').classList.add('flex');
+            if (isAdminLogado) {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                carregarListaAdmin();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+            }
+        }
+
+        function fecharAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+            document.getElementById('admin-modal').classList.remove('flex');
+        }
+
+        function fazerLoginAdmin(e) {
+            e.preventDefault();
+            if (document.getElementById('admin-senha').value === 'dl1234') {
+                isAdminLogado = true;
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                carregarListaAdmin();
+            } else {
+                alert('Senha incorreta! (Use: dl1234)');
+            }
+        }
+
+        function sairAdmin() {
+            isAdminLogado = false;
+            document.getElementById('admin-senha').value = '';
+            document.getElementById('admin-dashboard-view').classList.add('hidden');
+            document.getElementById('admin-login-view').classList.remove('hidden');
+        }
+
+        async function carregarListaAdmin() {
+            const lista = document.getElementById('admin-produtos-lista');
+            lista.innerHTML = produtosGlobais.map(p => `
+                <div class="flex items-center justify-between bg-bg-card border border-border-subtle p-2 rounded-xl text-xs">
+                    <div>
+                        <span class="font-bold text-white">${p.nome}</span>
+                        <span class="text-orange-500 ml-2">R$ ${p.preco}</span>
+                    </div>
+                    <button onclick="deletarProduto(${p.id})" class="text-orange-500 hover:text-orange-400 p-1"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        async function cadastrarProduto(e) {
+            e.preventDefault();
+            const novo = {
+                nome: document.getElementById('prod-nome').value,
+                categoria: document.getElementById('prod-categoria').value,
+                preco: parseFloat(document.getElementById('prod-preco').value),
+                imagemUrl: document.getElementById('prod-img').value,
+                descricao: document.getElementById('prod-desc').value
+            };
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(novo)
+            });
+            if (res.ok) {
+                alert('Produto cadastrado!');
+                document.getElementById('prod-nome').value = '';
+                document.getElementById('prod-preco').value = '';
+                document.getElementById('prod-img').value = '';
+                document.getElementById('prod-desc').value = '';
+                carregarProdutos();
+                setTimeout(carregarListaAdmin, 400);
+            } else {
+                alert('Erro ao cadastrar.');
+            }
+        }
+
+        async function deletarProduto(id) {
+            if (!confirm('Deseja excluir?')) return;
+            const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                carregarProdutos();
+                setTimeout(carregarListaAdmin, 400);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', carregarProdutos);
+    </script>
+</body>
+</html>
