@@ -201,18 +201,27 @@
                             <span>Explore nosso catálogo</span>
                         </div>
                         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Catálogo de Produtos</h2>
-                        <p class="text-gray-400 text-sm">Clique em um produto para ver os detalhes completos!</p>
+                        <p class="text-gray-400 text-sm">Filtre por categoria, cor, memória ou busque por modelo!</p>
                     </div>
 
-                    <!-- Filtros -->
-                    <div class="flex flex-wrap gap-2" id="categorias-filtro">
-                        <button onclick="filtrarProdutos('todos', event)" class="cat-btn bg-amber-400 text-neutral-950 font-bold px-4 py-2 rounded-full text-xs transition shadow">Todos</button>
-                        <button onclick="filtrarProdutos('iphones', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">iPhones</button>
-                        <button onclick="filtrarProdutos('samsung', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Samsung</button>
-                        <button onclick="filtrarProdutos('audio', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Áudio</button>
-                        <button onclick="filtrarProdutos('acessorios', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Acessórios</button>
-                        <button onclick="filtrarProdutos('caixas', event)" class="cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition">Caixas de Som</button>
+                    <!-- Filtros e Busca Avançada -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input type="text" id="input-busca" oninput="aplicarFiltrosAvancados()" placeholder="Buscar produto..." class="bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400 w-44 sm:w-56">
+                        
+                        <select id="filtro-categoria" onchange="aplicarFiltrosAvancados()" class="bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            <option value="todos">Todas Categorias</option>
+                            <option value="iphones">iPhones</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="audio">Áudio</option>
+                            <option value="acessorios">Acessórios</option>
+                            <option value="caixas">Caixas de Som</option>
+                        </select>
                     </div>
+                </div>
+
+                <!-- Sub-filtros dinâmicos (Cor / Memória baseados na categoria selecionada) -->
+                <div id="sub-filtros-container" class="flex flex-wrap gap-2 pt-2">
+                    <!-- Gerado dinamicamente -->
                 </div>
 
                 <!-- Grid de Produtos -->
@@ -235,6 +244,7 @@
                     <div class="lg:col-span-6 space-y-4">
                         <div class="glass-card p-6 rounded-3xl glow-orange flex items-center justify-center h-[420px] relative overflow-hidden">
                             <img id="detalhe-img-principal" src="" alt="Produto" class="max-h-full max-w-full object-contain transition duration-500 hover:scale-105">
+                            <div id="detalhe-badge-status" class="absolute top-4 left-4"></div>
                         </div>
                         <!-- Miniaturas / Galeria secundária -->
                         <div id="detalhe-miniaturas" class="flex items-center space-x-3 overflow-x-auto pb-2">
@@ -254,24 +264,9 @@
                             O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional. Ideal para quem busca o máximo em tecnologia, velocidade e qualidade.
                         </p>
 
-                        <!-- Destaques / Especificações -->
+                        <!-- Especificações Dinâmicas (Cor, Memória, Bluetooth, etc) -->
                         <div id="detalhe-specs" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
-                                <i class="fa-solid fa-microchip text-orange-400 text-base"></i>
-                                <span class="text-xs font-semibold text-gray-200">Processador de Alta Performance</span>
-                            </div>
-                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
-                                <i class="fa-solid fa-camera text-orange-400 text-base"></i>
-                                <span class="text-xs font-semibold text-gray-200">Câmera de nível profissional</span>
-                            </div>
-                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
-                                <i class="fa-solid fa-display text-orange-400 text-base"></i>
-                                <span class="text-xs font-semibold text-gray-200">Tela Super Retina XDR</span>
-                            </div>
-                            <div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3">
-                                <i class="fa-solid fa-battery-full text-orange-400 text-base"></i>
-                                <span class="text-xs font-semibold text-gray-200">Bateria de longa duração</span>
-                            </div>
+                            <!-- Gerado dinamicamente -->
                         </div>
 
                         <div class="pt-4 flex items-center justify-between">
@@ -391,9 +386,9 @@
 
     </main>
 
-    <!-- MODAL DE ADMINISTRAÇÃO -->
+    <!-- MODAL DE ADMINISTRAÇÃO AVANÇADO (ESTOQUE E ADICIONAR) -->
     <div id="admin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl flex flex-col md:flex-row max-h-[90vh]">
+        <div class="glass-card w-full max-w-6xl rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl flex flex-col md:flex-row max-h-[92vh]">
             
             <!-- Sidebar do Admin -->
             <div class="w-full md:w-64 bg-neutral-950/90 border-r border-neutral-800 p-6 flex flex-col justify-between">
@@ -404,10 +399,14 @@
                             <span class="font-bold text-white text-sm">Painel Admin</span>
                         </div>
                     </div>
-                    <nav class="space-y-2 text-xs font-medium text-gray-400">
-                        <button class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30">
-                            <i class="fa-solid fa-box text-sm"></i>
+                    <nav class="space-y-2 text-xs font-medium text-gray-300">
+                        <button onclick="mudarTabAdmin('adicionar')" id="admin-tab-btn-adicionar" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition">
+                            <i class="fa-solid fa-plus-circle text-sm"></i>
                             <span>Adicionar Produto</span>
+                        </button>
+                        <button onclick="mudarTabAdmin('estoque')" id="admin-tab-btn-estoque" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition">
+                            <i class="fa-solid fa-boxes-stacked text-sm"></i>
+                            <span>Gerenciar Estoque</span>
                         </button>
                     </nav>
                 </div>
@@ -419,94 +418,108 @@
 
             <!-- Conteúdo Principal do Admin -->
             <div class="flex-grow p-8 overflow-y-auto space-y-6">
-                <div>
-                    <h2 class="text-xl font-bold text-white">Adicionar Produto</h2>
-                    <p class="text-gray-400 text-xs">Preencha as informações do produto abaixo para exibi-lo no catálogo.</p>
-                </div>
+                
+                <!-- TAB: ADICIONAR PRODUTO -->
+                <div id="admin-tab-adicionar" class="space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Adicionar Novo Produto ao Estoque</h2>
+                        <p class="text-gray-400 text-xs">Preencha os campos dinâmicos de acordo com a categoria selecionada.</p>
+                    </div>
 
-                <form onsubmit="cadastrarNovoProduto(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-8 space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-400 mb-1">Nome do Produto</label>
-                                <input type="text" id="admin-nome" placeholder="Ex: iPhone 17 Pro Max" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-400 mb-1">Marca</label>
-                                <div class="flex space-x-2">
-                                    <select id="admin-marca" onchange="verificarOutraMarca(this)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
-                                        <option value="Apple">Apple</option>
-                                        <option value="Samsung">Samsung</option>
-                                        <option value="JBL">JBL</option>
-                                        <option value="Xiaomi">Xiaomi</option>
-                                        <option value="outro">+ Adicionar nova marca...</option>
+                    <form onsubmit="cadastrarNovoProduto(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 mb-1">Nome do Produto</label>
+                                    <input type="text" id="admin-nome" placeholder="Ex: iPhone 15 Pro" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 mb-1">Categoria</label>
+                                    <select id="admin-categoria" onchange="atualizarCamposDinamicos()" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                        <option value="iphones">iPhones</option>
+                                        <option value="samsung">Samsung</option>
+                                        <option value="audio">Áudio</option>
+                                        <option value="acessorios">Acessórios</option>
+                                        <option value="caixas">Caixas de Som</option>
                                     </select>
                                 </div>
-                                <input type="text" id="admin-marca-nova" placeholder="Digite a nova marca" style="display:none;" class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             </div>
-                        </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-400 mb-1">Categoria</label>
-                                <select id="admin-categoria" onchange="verificarOutraCategoria(this)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
-                                    <option value="iphones">iPhones</option>
-                                    <option value="samsung">Samsung</option>
-                                    <option value="audio">Áudio</option>
-                                    <option value="acessorios">Acessórios</option>
-                                    <option value="caixas">Caixas de Som</option>
-                                    <option value="outro">+ Adicionar nova categoria...</option>
-                                </select>
-                                <input type="text" id="admin-categoria-nova" placeholder="Digite a nova categoria" style="display:none;" class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-1">
-                                    <label class="text-xs font-semibold text-gray-400">Preço (R$)</label>
-                                    <label class="flex items-center space-x-1 cursor-pointer">
-                                        <input type="checkbox" id="admin-exibir-preco" checked onchange="togglePrecoInput(this)" class="accent-orange-500 w-3 h-3">
-                                        <span class="text-[10px] text-gray-400">Mostrar preço</span>
-                                    </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-400 mb-1">Marca</label>
+                                    <input type="text" id="admin-marca" placeholder="Ex: Apple, JBL, Samsung" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
                                 </div>
-                                <input type="number" step="0.01" id="admin-preco" placeholder="7499.00" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label class="text-xs font-semibold text-gray-400">Preço (R$)</label>
+                                        <label class="flex items-center space-x-1 cursor-pointer">
+                                            <input type="checkbox" id="admin-exibir-preco" checked onchange="togglePrecoInput(this)" class="accent-orange-500 w-3 h-3">
+                                            <span class="text-[10px] text-gray-400">Mostrar preço</span>
+                                        </label>
+                                    </div>
+                                    <input type="number" step="0.01" id="admin-preco" placeholder="4899.00" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                </div>
+                            </div>
+
+                            <!-- CAMPOS DINÂMICOS INTELIGENTES -->
+                            <div id="admin-campos-dinamicos" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
+                                <!-- Preenchido via JS conforme a categoria -->
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Descrição</label>
+                                <textarea id="admin-desc" rows="3" placeholder="Descreva os diferenciais e detalhes do produto..." required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Mensagem Personalizada para o WhatsApp</label>
+                                <textarea id="admin-msg-zap" rows="2" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none">Olá! Gostaria de adquirir este produto do catálogo.</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 mb-1">Fotos do Produto (Selecione do computador ou cole links)</label>
+                                <input type="file" id="admin-file-input" multiple accept="image/*" onchange="tratarUploadFotos(event)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-neutral-950 hover:file:bg-amber-300 cursor-pointer">
+                                <input type="text" id="admin-imgs" placeholder="iphone_grafite.png" required class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+
+                            <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20">
+                                <i class="fa-solid fa-plus text-xs mr-2"></i> Cadastrar Produto no Estoque
+                            </button>
+                        </div>
+
+                        <!-- Pré-visualização -->
+                        <div class="lg:col-span-4">
+                            <label class="block text-xs font-semibold text-gray-400 mb-2">Pré-visualização</label>
+                            <div class="glass-card p-4 rounded-2xl border border-neutral-800 flex flex-col items-center justify-center space-y-3">
+                                <div class="h-40 flex items-center justify-center">
+                                    <img id="admin-preview-img" src="iphone_laranja_frente_verso.png" alt="Preview" class="max-h-full object-contain">
+                                </div>
+                                <div class="text-center">
+                                    <span id="admin-preview-nome" class="font-bold text-white text-sm block">Ex: iPhone 15</span>
+                                    <span id="admin-preview-preco" class="text-orange-400 font-extrabold text-xs">R$ 4.899,00</span>
+                                </div>
+                                <span class="text-[10px] text-gray-500">Visualização em tempo real</span>
                             </div>
                         </div>
+                    </form>
+                </div>
 
+                <!-- TAB: GERENCIAR ESTOQUE -->
+                <div id="admin-tab-estoque" class="space-y-6" style="display: none;">
+                    <div class="flex items-center justify-between">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Descrição</label>
-                            <textarea id="admin-desc" rows="3" placeholder="Descreva o produto em detalhes..." required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                            <h2 class="text-xl font-bold text-white">Gerenciamento de Estoque</h2>
+                            <p class="text-gray-400 text-xs">Ative/desative o status de esgotado ou remova produtos do catálogo.</p>
                         </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Mensagem Personalizada para o WhatsApp (Ex: Olá, tenho interesse neste produto...)</label>
-                            <textarea id="admin-msg-zap" rows="2" placeholder="Deixe a mensagem personalizada que será enviada ao vendedor quando o cliente clicar em comprar este produto..." class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none">Olá! Gostaria de adquirir este produto e tirar dúvidas.</textarea>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Imagens do Produto (Selecione do seu computador ou digite/cole os nomes)</label>
-                            <input type="file" id="admin-file-input" multiple accept="image/*" onchange="tratarUploadFotos(event)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-neutral-950 hover:file:bg-amber-300 cursor-pointer">
-                            <input type="text" id="admin-imgs" placeholder="iphone_laranja_frente_verso.png ou fotos carregadas" required class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-                        </div>
-
-                        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20">
-                            <i class="fa-solid fa-plus text-xs mr-2"></i> Adicionar Produto ao Catálogo
-                        </button>
+                        <span id="admin-total-estoque" class="text-xs font-semibold bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-full text-orange-400">0 produtos</span>
                     </div>
 
-                    <!-- Pré-visualização -->
-                    <div class="lg:col-span-4">
-                        <label class="block text-xs font-semibold text-gray-400 mb-2">Pré-visualização</label>
-                        <div class="glass-card p-4 rounded-2xl border border-neutral-800 flex flex-col items-center justify-center space-y-3">
-                            <div class="h-40 flex items-center justify-center">
-                                <img id="admin-preview-img" src="iphone_laranja_frente_verso.png" alt="Preview" class="max-h-full object-contain">
-                            </div>
-                            <div class="text-center">
-                                <span id="admin-preview-nome" class="font-bold text-white text-sm block">iPhone 17 Pro Max</span>
-                                <span id="admin-preview-preco" class="text-orange-400 font-extrabold text-xs">R$ 7.499,00</span>
-                            </div>
-                            <span class="text-[10px] text-gray-500">Seu produto aparecerá assim no catálogo</span>
-                        </div>
+                    <div id="admin-lista-estoque" class="space-y-3">
+                        <!-- Listagem dinâmica de estoque -->
                     </div>
-                </form>
+                </div>
+
             </div>
 
         </div>
@@ -539,9 +552,12 @@
                 categoria: "iphones", 
                 preco: 7499, 
                 exibirPreco: true,
-                mensagemZap: "Olá! Gostaria de comprar o iPhone 17 Pro Max visto no catálogo. Qual a disponibilidade?",
+                status: "disponivel", // disponivel ou esgotado
+                cor: "Titânio Laranja",
+                memoria: "256GB",
+                mensagemZap: "Olá! Gostaria de comprar o iPhone 17 Pro Max visto no catálogo.",
                 imagens: ["iphone_laranja_frente_verso.png", "iphone_prata_roxo.png", "iphone_grafite.png", "samsung_azul.png"], 
-                descricao: "O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional. Ideal para quem busca o máximo em tecnologia, velocidade e qualidade." 
+                descricao: "O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional." 
             },
             { 
                 id: 2, 
@@ -550,8 +566,11 @@
                 categoria: "iphones", 
                 preco: 4899, 
                 exibirPreco: true,
-                mensagemZap: "Olá! Tenho interesse no iPhone 15 do catálogo. Gostaria de mais detalhes.",
-                imagens: ["iphone_grafite.png", "iphone_prata_roxo.png", "iphone_laranja_frente_verso.png"], 
+                status: "disponivel",
+                cor: "Preto",
+                memoria: "128GB",
+                mensagemZap: "Olá! Tenho interesse no iPhone 15 do catálogo.",
+                imagens: ["iphone_grafite.png", "iphone_prata_roxo.png"], 
                 descricao: "128GB • Preto com acabamento fosco premium, chip A16 Bionic e ilha dinâmica." 
             },
             { 
@@ -561,7 +580,10 @@
                 categoria: "samsung", 
                 preco: 4599, 
                 exibirPreco: true,
-                mensagemZap: "Olá! Gostaria de adquirir o Samsung Galaxy S24 do site.",
+                status: "disponivel",
+                cor: "Azul",
+                memoria: "256GB",
+                mensagemZap: "Olá! Gostaria de adquirir o Samsung Galaxy S24.",
                 imagens: ["samsung_azul.png", "smartwatch.png"], 
                 descricao: "256GB • Galaxy AI integrado para traduções em tempo real e fotos incríveis." 
             },
@@ -572,6 +594,9 @@
                 categoria: "caixas", 
                 preco: 899, 
                 exibirPreco: true,
+                status: "disponivel",
+                bluetooth: "Sim (Bluetooth 5.1)",
+                potencia: "40W RMS",
                 mensagemZap: "Olá! Quero comprar a caixa de som JBL Charge 5.",
                 imagens: ["caixa_som_portatil.png", "caixa_som_compacta.png"], 
                 descricao: "Som potente para curtir em qualquer lugar com bateria de longa duração e prova d'água." 
@@ -583,42 +608,12 @@
                 categoria: "audio", 
                 preco: 1599, 
                 exibirPreco: true,
+                status: "disponivel",
+                bluetooth: "Sim (Chip H2)",
+                cancelamentoRuido: "Sim (Ativo)",
                 mensagemZap: "Olá! Gostaria de comprar os AirPods Pro 2.",
                 imagens: ["fone_sem_fio_branco.png", "smartwatch.png"], 
                 descricao: "Cancelamento ativo de ruído, áudio espacial personalizado e estojo com alto-falante." 
-            },
-            { 
-                id: 6, 
-                nome: "JBL Flip 6", 
-                marca: "JBL", 
-                categoria: "caixas", 
-                preco: 699, 
-                exibirPreco: true,
-                mensagemZap: "Olá! Tenho interesse na JBL Flip 6.",
-                imagens: ["caixa_som_compacta.png", "caixa_som_portatil.png"], 
-                descricao: "Som incrível e compacto para acompanhar você em todas as aventuras." 
-            },
-            { 
-                id: 7, 
-                nome: "Smartwatch Series 9", 
-                marca: "Apple", 
-                categoria: "acessorios", 
-                preco: 499, 
-                exibirPreco: true,
-                mensagemZap: "Olá! Gostaria de comprar o Smartwatch Series 9.",
-                imagens: ["smartwatch.png", "fone_sem_fio_branco.png"], 
-                descricao: "GPS integrado, tela avançada de alta luminosidade e monitoramento completo de saúde." 
-            },
-            { 
-                id: 8, 
-                nome: "Carregador Turbo", 
-                marca: "Apple", 
-                categoria: "acessorios", 
-                preco: 149, 
-                exibirPreco: true,
-                mensagemZap: "Olá! Quero adquirir o Carregador Turbo 20W.",
-                imagens: ["carregador_usb_c.png"], 
-                descricao: "Carregador rápido USB-C 20W original com proteção contra superaquecimento." 
             }
         ];
 
@@ -670,21 +665,31 @@
             input.value = v;
         }
 
+        // Renderizar Produtos no Catálogo com Filtros Inteligentes
         function renderizarProdutos(lista) {
             const grid = document.getElementById('grid-produtos');
             if(!grid) return;
+
+            if (lista.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 text-sm">Nenhum produto encontrado com os filtros selecionados.</div>`;
+                return;
+            }
+
             grid.innerHTML = lista.map((p, i) => {
                 const msgZap = p.mensagemZap || `Olá! Gostaria de adquirir o produto: ${p.nome}`;
+                const esgotado = p.status === 'esgotado';
                 return `
-                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-orange-500/40 transition group cursor-pointer animate-in-fast" style="animation-delay: ${i * 0.05}s;" onclick="abrirDetalheProduto(${p.id})">
+                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-orange-500/40 transition group cursor-pointer animate-in-fast ${esgotado ? 'opacity-60' : ''}" style="animation-delay: ${i * 0.05}s;" onclick="abrirDetalheProduto(${p.id})">
                     <div class="h-48 flex items-center justify-center p-2 relative overflow-hidden">
-                        <img src="${p.imagens[0]}" alt="${p.nome}" class="max-h-full object-contain group-hover:scale-110 transition duration-500">
-                        ${p.imagens.length > 1 ? '<span class="absolute bottom-2 right-2 bg-neutral-900/80 text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-neutral-800"><i class="fa-solid fa-images mr-1"></i>+' + (p.imagens.length - 1) + '</span>' : ''}
+                        <img src="${p.imagens[0]}" alt="${p.nome}" class="max-h-full object-contain group-hover:scale-110 transition duration-500 ${esgotado ? 'grayscale' : ''}">
+                        ${esgotado ? '<span class="absolute top-2 left-2 bg-red-500/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">Esgotado</span>' : ''}
+                        ${!esgotado && p.imagens.length > 1 ? '<span class="absolute bottom-2 right-2 bg-neutral-900/80 text-orange-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-neutral-800"><i class="fa-solid fa-images mr-1"></i>+' + (p.imagens.length - 1) + '</span>' : ''}
                     </div>
                     <div class="space-y-3 pt-4">
                         <div>
                             <span class="text-xs text-orange-400 font-bold uppercase tracking-wider">${p.marca}</span>
                             <h4 class="font-bold text-white text-base group-hover:text-orange-300 transition">${p.nome}</h4>
+                            ${p.cor || p.memoria ? `<p class="text-gray-400 text-[11px] pt-0.5">${[p.cor, p.memoria, p.bluetooth].filter(Boolean).join(' • ')}</p>` : ''}
                         </div>
                         <div class="flex items-center justify-between pt-1">
                             ${p.exibirPreco !== false ? `<span class="text-orange-400 font-extrabold text-lg">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>` : `<span class="text-gray-400 font-semibold text-xs italic">Preço sob consulta</span>`}
@@ -694,30 +699,73 @@
                                 <i class="fa-solid fa-eye text-orange-400"></i>
                                 <span>Ver Detalhes</span>
                             </button>
+                            ${!esgotado ? `
                             <a href="https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent(msgZap)}" target="_blank" onclick="event.stopPropagation()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 p-2.5 rounded-xl transition flex items-center justify-center" title="Falar no WhatsApp">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
-                            </a>
+                            </a>` : ''}
                         </div>
                     </div>
                 </div>
             `;}).join('');
         }
 
-        function filtrarProdutos(cat, event) {
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = "cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition";
-            });
-            if(event && event.target) {
-                event.target.className = "cat-btn bg-amber-400 text-neutral-950 font-bold px-4 py-2 rounded-full text-xs transition shadow";
-            }
+        function aplicarFiltrosAvancados() {
+            const busca = document.getElementById('input-busca').value.toLowerCase();
+            const cat = document.getElementById('filtro-categoria').value;
+            const subFiltro = document.querySelector('.sub-filtro-btn.active')?.dataset.val || 'todos';
 
-            if(cat === 'todos') {
-                renderizarProdutos(produtosGlobais);
-            } else {
-                renderizarProdutos(produtosGlobais.filter(p => p.categoria === cat));
-            }
+            let filtrados = produtosGlobais.filter(p => {
+                const matchBusca = p.nome.toLowerCase().includes(busca) || p.marca.toLowerCase().includes(busca) || (p.descricao && p.descricao.toLowerCase().includes(busca));
+                const matchCat = cat === 'todos' || p.categoria === cat;
+                
+                let matchSub = true;
+                if (subFiltro !== 'todos') {
+                    if (cat === 'iphones' || cat === 'samsung') {
+                        matchSub = p.memoria === subFiltro || p.cor === subFiltro;
+                    } else if (cat === 'audio' || cat === 'caixas') {
+                        matchSub = p.bluetooth === subFiltro;
+                    }
+                }
+
+                return matchBusca && matchCat && matchSub;
+            });
+
+            renderizarSubFiltros(cat);
+            renderizarProdutos(filtrados);
         }
 
+        function renderizarSubFiltros(cat) {
+            const container = document.getElementById('sub-filtros-container');
+            if (!container) return;
+
+            let opcoes = [];
+            if (cat === 'iphones' || cat === 'samsung') {
+                opcoes = ['128GB', '256GB', '512GB', '1TB', 'Titânio Laranja', 'Preto', 'Azul', 'Prata', 'Roxo'];
+            } else if (cat === 'audio' || cat === 'caixas') {
+                opcoes = ['Sim (Bluetooth)', 'Não (Com fio)'];
+            }
+
+            if (opcoes.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `
+                <button onclick="selecionarSubFiltro('todos', this)" class="sub-filtro-btn active bg-amber-400 text-neutral-950 font-bold px-3.5 py-1.5 rounded-full text-xs transition">Todos</button>
+                ${opcoes.map(op => `<button onclick="selecionarSubFiltro('${op}', this)" class="sub-filtro-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-3.5 py-1.5 rounded-full text-xs border border-neutral-800 transition">${op}</button>`).join('')}
+            `;
+        }
+
+        function selecionarSubFiltro(val, btn) {
+            document.querySelectorAll('.sub-filtro-btn').forEach(b => {
+                b.className = "sub-filtro-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-3.5 py-1.5 rounded-full text-xs border border-neutral-800 transition";
+            });
+            btn.className = "sub-filtro-btn active bg-amber-400 text-neutral-950 font-bold px-3.5 py-1.5 rounded-full text-xs transition";
+            btn.dataset.val = val;
+            aplicarFiltrosAvancados();
+        }
+
+        // Detalhes do Produto
         function abrirDetalheProduto(id) {
             const produto = produtosGlobais.find(p => p.id === id);
             if(!produto) return;
@@ -727,6 +775,13 @@
             document.getElementById('detalhe-sub').innerText = produto.descricao.substring(0, 70) + '...';
             document.getElementById('detalhe-descricao').innerText = produto.descricao;
             
+            const badgeStatus = document.getElementById('detalhe-badge-status');
+            if (produto.status === 'esgotado') {
+                badgeStatus.innerHTML = '<span class="bg-red-500 text-white font-bold text-xs px-3 py-1 rounded-full shadow">Esgotado</span>';
+            } else {
+                badgeStatus.innerHTML = '<span class="bg-emerald-500 text-white font-bold text-xs px-3 py-1 rounded-full shadow">Disponível</span>';
+            }
+
             const precoBox = document.getElementById('detalhe-preco-box');
             if (produto.exibirPreco !== false) {
                 precoBox.innerHTML = `
@@ -740,14 +795,28 @@
                 `;
             }
 
-            const msgZap = produto.mensagemZap || `Olá! Gostaria de adquirir o produto: ${produto.nome}`;
-            document.getElementById('detalhe-btn-zap').href = `https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent(msgZap)}`;
+            // Specs dinâmicos
+            const specsContainer = document.getElementById('detalhe-specs');
+            let specsHtml = '';
+            if (produto.cor) specsHtml += `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3"><i class="fa-solid fa-palette text-orange-400 text-base"></i><span class="text-xs font-semibold text-gray-200">Cor: ${produto.cor}</span></div>`;
+            if (produto.memoria) specsHtml += `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3"><i class="fa-solid fa-microchip text-orange-400 text-base"></i><span class="text-xs font-semibold text-gray-200">Armazenamento: ${produto.memoria}</span></div>`;
+            if (produto.bluetooth) specsHtml += `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3"><i class="fa-solid fa-bluetooth text-orange-400 text-base"></i><span class="text-xs font-semibold text-gray-200">Bluetooth: ${produto.bluetooth}</span></div>`;
+            if (produto.potencia) specsHtml += `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3"><i class="fa-solid fa-volume-high text-orange-400 text-base"></i><span class="text-xs font-semibold text-gray-200">Potência: ${produto.potencia}</span></div>`;
+            if (produto.cancelamentoRuido) specsHtml += `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 flex items-center space-x-3"><i class="fa-solid fa-headphones text-orange-400 text-base"></i><span class="text-xs font-semibold text-gray-200">Cancelamento de Ruído: ${produto.cancelamentoRuido}</span></div>`;
+            specsContainer.innerHTML = specsHtml || `<div class="glass-card p-3.5 rounded-xl border border-neutral-800 col-span-2 text-center text-xs text-gray-400">Produto original com garantia DL Importados</div>`;
 
-            // Imagem Principal
+            const btnZap = document.getElementById('detalhe-btn-zap');
+            if (produto.status === 'esgotado') {
+                btnZap.style.display = 'none';
+            } else {
+                btnZap.style.display = 'flex';
+                const msgZap = produto.mensagemZap || `Olá! Gostaria de adquirir o produto: ${produto.nome}`;
+                btnZap.href = `https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent(msgZap)}`;
+            }
+
             const imgPrincipal = document.getElementById('detalhe-img-principal');
             imgPrincipal.src = produto.imagens[0];
 
-            // Miniaturas
             const miniContainer = document.getElementById('detalhe-miniaturas');
             miniContainer.innerHTML = produto.imagens.map((img, idx) => `
                 <div onclick="trocarImagemPrincipal('${img}', this)" class="w-20 h-20 rounded-2xl glass-card border ${idx === 0 ? 'border-orange-500 glow-orange-sm' : 'border-neutral-800'} p-2 flex items-center justify-center cursor-pointer transition hover:scale-105">
@@ -766,27 +835,67 @@
             el.className = "w-20 h-20 rounded-2xl glass-card border border-orange-500 glow-orange-sm p-2 flex items-center justify-center cursor-pointer transition hover:scale-105";
         }
 
-        function verificarOutraMarca(select) {
-            const inputNova = document.getElementById('admin-marca-nova');
-            if (select.value === 'outro') {
-                inputNova.style.display = 'block';
-                inputNova.required = true;
-                inputNova.focus();
+        // Admin Avançado (Tabs e Campos Dinâmicos)
+        function mudarTabAdmin(tab) {
+            const btnAdicionar = document.getElementById('admin-tab-btn-adicionar');
+            const btnEstoque = document.getElementById('admin-tab-btn-estoque');
+            const secAdicionar = document.getElementById('admin-tab-adicionar');
+            const secEstoque = document.getElementById('admin-tab-estoque');
+
+            if (tab === 'adicionar') {
+                btnAdicionar.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition";
+                btnEstoque.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition";
+                secAdicionar.style.display = 'block';
+                secEstoque.style.display = 'none';
             } else {
-                inputNova.style.display = 'none';
-                inputNova.required = false;
+                btnEstoque.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition";
+                btnAdicionar.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition";
+                secEstoque.style.display = 'block';
+                secAdicionar.style.display = 'none';
+                renderizarListaEstoque();
             }
         }
 
-        function verificarOutraCategoria(select) {
-            const inputNova = document.getElementById('admin-categoria-nova');
-            if (select.value === 'outro') {
-                inputNova.style.display = 'block';
-                inputNova.required = true;
-                inputNova.focus();
+        function atualizarCamposDinamicos() {
+            const cat = document.getElementById('admin-categoria').value;
+            const container = document.getElementById('admin-campos-dinamicos');
+
+            if (cat === 'iphones' || cat === 'samsung') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Armazenamento (GB/TB)</label>
+                        <input type="text" id="admin-memoria" placeholder="Ex: 128GB, 256GB" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Cor</label>
+                        <input type="text" id="admin-cor" placeholder="Ex: Titânio Laranja, Preto" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                `;
+            } else if (cat === 'audio' || cat === 'caixas') {
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Possui Bluetooth?</label>
+                        <select id="admin-bluetooth" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                            <option value="Sim (Bluetooth)">Sim (Bluetooth)</option>
+                            <option value="Não">Não (Com fio)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Característica Extra (Potência / Cancelamento)</label>
+                        <input type="text" id="admin-extra" placeholder="Ex: 40W RMS / ANC Ativo" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                `;
             } else {
-                inputNova.style.display = 'none';
-                inputNova.required = false;
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Característica Principal</label>
+                        <input type="text" id="admin-extra" placeholder="Ex: Compatível com USB-C" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Cor / Acabamento</label>
+                        <input type="text" id="admin-cor" placeholder="Ex: Branco" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                `;
             }
         }
 
@@ -821,6 +930,7 @@
             if (senha === "dl301226") {
                 document.getElementById('admin-modal').classList.remove('hidden');
                 document.getElementById('admin-modal').classList.add('flex');
+                atualizarCamposDinamicos();
             } else if (senha !== null) {
                 alert("Senha incorreta!");
             }
@@ -834,45 +944,19 @@
         function cadastrarNovoProduto(e) {
             e.preventDefault();
             const nome = document.getElementById('admin-nome').value;
-            
-            let marca = document.getElementById('admin-marca').value;
-            if (marca === 'outro') {
-                marca = document.getElementById('admin-marca-nova').value.trim();
-                const selectMarca = document.getElementById('admin-marca');
-                const opt = document.createElement('option');
-                opt.value = marca.toLowerCase();
-                opt.innerText = marca;
-                selectMarca.insertBefore(opt, selectMarca.lastElementChild);
-                selectMarca.value = opt.value;
-                document.getElementById('admin-marca-nova').style.display = 'none';
-            }
-
-            let categoria = document.getElementById('admin-categoria').value;
-            if (categoria === 'outro') {
-                categoria = document.getElementById('admin-categoria-nova').value.trim().toLowerCase().replace(/\s+/g, '-');
-                const catNomeOriginal = document.getElementById('admin-categoria-nova').value.trim();
-                const selectCat = document.getElementById('admin-categoria');
-                const opt = document.createElement('option');
-                opt.value = categoria;
-                opt.innerText = catNomeOriginal;
-                selectCat.insertBefore(opt, selectCat.lastElementChild);
-                selectCat.value = categoria;
-                document.getElementById('admin-categoria-nova').style.display = 'none';
-
-                const filtroContainer = document.getElementById('categorias-filtro');
-                const filtroBtn = document.createElement('button');
-                filtroBtn.onclick = (ev) => filtrarProdutos(categoria, ev);
-                filtroBtn.className = "cat-btn bg-neutral-900 hover:bg-neutral-800 text-gray-300 font-medium px-4 py-2 rounded-full text-xs border border-neutral-800 transition";
-                filtroBtn.innerText = catNomeOriginal;
-                filtroContainer.appendChild(filtroBtn);
-            }
-
+            const marca = document.getElementById('admin-marca').value;
+            const categoria = document.getElementById('admin-categoria').value;
             const exibirPreco = document.getElementById('admin-exibir-preco').checked;
             const preco = exibirPreco ? parseFloat(document.getElementById('admin-preco').value) : 0;
             const descricao = document.getElementById('admin-desc').value;
             const mensagemZap = document.getElementById('admin-msg-zap').value.trim() || `Olá! Gostaria de adquirir o produto: ${nome}`;
             const imgsInput = document.getElementById('admin-imgs').value;
             const imagens = imgsInput ? imgsInput.split(',').map(s => s.trim()) : ['iphone_laranja_frente_verso.png'];
+
+            let cor = document.getElementById('admin-cor')?.value || '';
+            let memoria = document.getElementById('admin-memoria')?.value || '';
+            let bluetooth = document.getElementById('admin-bluetooth')?.value || '';
+            let extra = document.getElementById('admin-extra')?.value || '';
 
             const novoProduto = {
                 id: Date.now(),
@@ -881,6 +965,12 @@
                 categoria,
                 preco,
                 exibirPreco,
+                status: 'disponivel',
+                cor,
+                memoria,
+                bluetooth,
+                potencia: categoria === 'caixas' ? extra : '',
+                cancelamentoRuido: categoria === 'audio' ? extra : '',
                 mensagemZap,
                 imagens,
                 descricao
@@ -889,21 +979,58 @@
             produtosGlobais.unshift(novoProduto);
             renderizarProdutos(produtosGlobais);
             fecharAdminModal();
-            alert('Produto adicionado com sucesso ao catálogo!');
+            alert('Produto cadastrado e adicionado ao catálogo com sucesso!');
         }
 
-        function enviarMensagemContato(e) {
-            e.preventDefault();
-            const nome = document.getElementById('contato-nome').value;
-            const zap = document.getElementById('contato-zap').value;
-            const msg = document.getElementById('contato-msg').value;
+        // Gerenciar Estoque (Excluir, Alternar Disponível / Esgotado)
+        function renderizarListaEstoque() {
+            const lista = document.getElementById('admin-lista-estoque');
+            const total = document.getElementById('admin-total-estoque');
+            if(!lista) return;
 
-            const texto = `Olá! Meu nome é ${nome} (WhatsApp: ${zap}). Mensagem: ${msg}`;
-            window.open('https://api.whatsapp.com/send?phone=5599981958790&text=' + encodeURIComponent(texto), '_blank');
+            total.innerText = produtosGlobais.length + ' produtos';
+
+            lista.innerHTML = produtosGlobais.map(p => `
+                <div class="glass-card p-4 rounded-2xl border border-neutral-800 flex items-center justify-between gap-4 text-xs">
+                    <div class="flex items-center space-x-3">
+                        <img src="${p.imagens[0]}" alt="${p.nome}" class="w-12 h-12 object-contain bg-neutral-900 rounded-xl p-1">
+                        <div>
+                            <span class="font-bold text-white block">${p.nome}</span>
+                            <span class="text-gray-400">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})} • <strong class="${p.status === 'esgotado' ? 'text-red-400' : 'text-emerald-400'}">${p.status === 'esgotado' ? 'Esgotado' : 'Disponível'}</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="alternarStatusEstoque(${p.id})" class="px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 ${p.status === 'esgotado' ? 'text-emerald-400' : 'text-amber-400'} border border-neutral-800 transition font-semibold">
+                            ${p.status === 'esgotado' ? 'Marcar Disponível' : 'Marcar Esgotado'}
+                        </button>
+                        <button onclick="excluirProdutoEstoque(${p.id})" class="p-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition border border-red-500/20" title="Excluir produto">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // Verificar URL personalizada para Admin (ex: #admin ou ?admin=true)
+        function alternarStatusEstoque(id) {
+            const p = produtosGlobais.find(prod => prod.id === id);
+            if (p) {
+                p.status = p.status === 'esgotado' ? 'disponivel' : 'esgotado';
+                renderizarListaEstoque();
+                renderizarProdutos(produtosGlobais);
+            }
+        }
+
+        function excluirProdutoEstoque(id) {
+            if (confirm("Tem certeza que deseja excluir este produto do estoque?")) {
+                produtosGlobais = produtosGlobais.filter(prod => prod.id !== id);
+                renderizarListaEstoque();
+                renderizarProdutos(produtosGlobais);
+            }
+        }
+
+        // Inicialização
         window.addEventListener('DOMContentLoaded', () => {
+            renderizarSubFiltros('todos');
             renderizarProdutos(produtosGlobais);
 
             const hash = window.location.hash;
@@ -914,6 +1041,7 @@
                     if (senha === "dl301226") {
                         document.getElementById('admin-modal').classList.remove('hidden');
                         document.getElementById('admin-modal').classList.add('flex');
+                        atualizarCamposDinamicos();
                     } else if (senha !== null) {
                         alert("Senha incorreta!");
                     }
