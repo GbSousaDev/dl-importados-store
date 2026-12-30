@@ -103,12 +103,13 @@
 <body class="min-h-screen flex flex-col selection:bg-orange-600 selection:text-white justify-between">
 
     <!-- HEADER / NAVBAR -->
-    <header class="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-neutral-900">
+    <header class="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur-md border-b border-neutral-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer group" onclick="mudarPagina('inicio')">
-                <img src="logo-dl-importados.png" alt="Logo" class="w-16 h-16 object-contain group-hover:scale-105 transition duration-300">
+                <img src="logo-dl-importados.png" alt="Logo" class="w-24 sm:w-32 h-auto object-contain group-hover:scale-105 transition duration-300">
             </div>
 
+            <!-- Menu Desktop -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
                 <button id="nav-inicio" onclick="mudarPagina('inicio')" class="text-orange-500 font-semibold transition hover:text-orange-400">Início</button>
                 <button id="nav-catalogo" onclick="mudarPagina('catalogo')" class="hover:text-white transition">Catálogo</button>
@@ -116,9 +117,30 @@
                 <button id="nav-contato" onclick="mudarPagina('contato')" class="hover:text-white transition">Contato</button>
             </nav>
 
-            <div class="flex items-center space-x-4">
+            <div class="hidden sm:flex items-center space-x-4">
                 <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="glass-card hover:border-orange-500/50 px-5 py-2.5 rounded-full text-xs font-bold transition flex items-center space-x-2 glow-orange-sm hover:scale-105 duration-300">
                     <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span>Falar com o Vendedor</span>
+                </a>
+            </div>
+
+            <!-- Botão Menu Mobile (Hamburger) -->
+            <div class="flex md:hidden items-center">
+                <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white p-2 focus:outline-none">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-neutral-950/95 border-b border-neutral-800 px-6 py-4 space-y-4 animate-in-fast">
+            <button onclick="mudarPagina('inicio'); toggleMobileMenu();" class="block w-full text-left text-sm font-semibold text-orange-500 py-2">Início</button>
+            <button onclick="mudarPagina('catalogo'); toggleMobileMenu();" class="block w-full text-left text-sm font-medium text-gray-300 hover:text-white py-2">Catálogo</button>
+            <button onclick="mudarPagina('sobre'); toggleMobileMenu();" class="block w-full text-left text-sm font-medium text-gray-300 hover:text-white py-2">Sobre</button>
+            <button onclick="mudarPagina('contato'); toggleMobileMenu();" class="block w-full text-left text-sm font-medium text-gray-300 hover:text-white py-2">Contato</button>
+            <div class="pt-2 border-t border-neutral-800">
+                <a href="https://api.whatsapp.com/send?phone=5599981958790" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
                     <span>Falar com o Vendedor</span>
                 </a>
             </div>
@@ -352,7 +374,7 @@
                                 <input type="text" id="contato-nome" placeholder="Seu nome" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
                             </div>
                             <div>
-                                <input type="text" id="contato-zap" placeholder="Seu WhatsApp" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
+                                <input type="text" id="contato-zap" placeholder="Seu WhatsApp (ex: (99) 98195-8790)" maxlength="15" oninput="mascaraTelefone(this)" required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition">
                             </div>
                             <div>
                                 <textarea id="contato-msg" rows="4" placeholder="Sua mensagem..." required class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition resize-none"></textarea>
@@ -621,6 +643,31 @@
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-xl";
+            }
+        }
+
+        function mascaraTelefone(input) {
+            let v = input.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.substring(0, 11);
+            if (v.length > 6) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (v.length > 0) {
+                v = v.replace(/^(\d*)/, '($1');
+            }
+            input.value = v;
         }
 
         function renderizarProdutos(lista) {
