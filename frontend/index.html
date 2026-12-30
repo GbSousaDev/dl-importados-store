@@ -98,9 +98,43 @@
         .pulse-glow {
             animation: pulseGlow 4s ease-in-out infinite;
         }
+
+        /* SPLASH SCREEN DE ENTRADA */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: #050505;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+        @keyframes splashLogoPulse {
+            0% { transform: scale(0.8); opacity: 0; filter: drop-shadow(0 0 0px rgba(255,106,0,0)); }
+            50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 30px rgba(255,106,0,0.6)); }
+            100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 15px rgba(255,106,0,0.3)); }
+        }
+        .splash-logo-anim {
+            animation: splashLogoPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-600 selection:text-white justify-between">
+
+    <!-- SPLASH SCREEN DE ENTRADA -->
+    <div id="splash-screen">
+        <div class="flex flex-col items-center space-y-4">
+            <img src="logo-dl-importados.png" alt="DL Importados" class="w-32 h-32 object-contain splash-logo-anim">
+            <div class="w-36 h-1 bg-neutral-900 rounded-full overflow-hidden">
+                <div id="splash-bar" class="w-0 h-full bg-amber-400 transition-all duration-1000 ease-out"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- HEADER / NAVBAR -->
     <header class="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur-md border-b border-neutral-900">
@@ -148,11 +182,12 @@
     </header>
 
     <!-- MAIN CONTAINER -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full space-y-16">
 
         <!-- 1. INÍCIO (HOMEPAGE) -->
-        <section id="view-inicio" class="view-section active">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[70vh]">
+        <section id="view-inicio" class="view-section active space-y-16">
+            <!-- Hero Principal com Carrossel de Fotos na Home -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[65vh]">
                 <div class="lg:col-span-7 space-y-6 animate-in-fast">
                     <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs font-semibold glow-orange-sm">
                         <i class="fa-solid fa-bolt text-xs"></i>
@@ -178,15 +213,35 @@
                     </div>
                 </div>
 
+                <!-- Imagem em Destaque da Home com Carrossel interativo -->
                 <div class="lg:col-span-5 flex justify-center relative animate-in-fast">
                     <div class="absolute w-72 h-72 bg-orange-500/20 rounded-full blur-3xl -top-10 -right-10 pointer-events-none pulse-glow"></div>
                     <div class="relative w-full max-w-md rounded-3xl glass-card p-6 glow-orange flex flex-col items-center justify-center floating-anim">
-                        <img src="iphone_laranja_frente_verso.png" alt="iPhone 17 Pro" class="w-full h-[380px] object-contain drop-shadow-2xl">
+                        <img id="home-carrossel-img" src="iphone_laranja_frente_verso.png" alt="Destaque DL" class="w-full h-[380px] object-contain drop-shadow-2xl transition duration-500 cursor-pointer" onclick="proximaFotoHome()" title="Clique para ver a próxima foto">
                         <div class="absolute bottom-4 right-4 bg-neutral-900/90 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-orange-400 flex items-center space-x-1.5 shadow-lg">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Novo Lançamento</span>
+                            <span>Clique para alternar fotos</span>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- MINI CATÁLOGO / ITENS EM DESTAQUE NA HOMEPAGE -->
+            <div class="space-y-6 pt-6 border-t border-neutral-900">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span id="home-destaques-subtitulo" class="text-orange-400 font-bold text-xs uppercase tracking-wider">Itens em Destaque</span>
+                        <h2 id="home-destaques-titulo" class="text-2xl sm:text-3xl font-extrabold text-white">Mais Vendidos da Semana</h2>
+                    </div>
+                    <button onclick="mudarPagina('catalogo')" class="text-xs font-semibold text-gray-400 hover:text-amber-400 transition flex items-center space-x-1">
+                        <span>Ver todos</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Grid de Itens em Destaque -->
+                <div id="home-grid-destaques" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Preenchido via JS -->
                 </div>
             </div>
         </section>
@@ -210,7 +265,6 @@
                         
                         <select id="filtro-categoria" onchange="aplicarFiltrosAvancados()" class="bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             <option value="todos">Todas Categorias</option>
-                            <!-- Populado dinamicamente -->
                         </select>
                     </div>
                 </div>
@@ -404,6 +458,10 @@
                             <i class="fa-solid fa-boxes-stacked text-sm"></i>
                             <span>Gerenciar Estoque</span>
                         </button>
+                        <button onclick="mudarTabAdmin('config')" id="admin-tab-btn-config" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition">
+                            <i class="fa-solid fa-sliders text-sm"></i>
+                            <span>Personalizar Home</span>
+                        </button>
                     </nav>
                 </div>
                 <button onclick="fecharAdminModal()" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-red-400 text-xs font-bold transition border border-neutral-800">
@@ -419,7 +477,7 @@
                 <div id="admin-tab-adicionar" class="space-y-6">
                     <div>
                         <h2 class="text-xl font-bold text-white">Adicionar Novo Produto ao Estoque</h2>
-                        <p class="text-gray-400 text-xs">Preencha os campos e selecione ou adicione opções personalizadas. A pré-visualização carrega instantaneamente.</p>
+                        <p class="text-gray-400 text-xs">Preencha os campos e selecione ou adicione opções personalizadas.</p>
                     </div>
 
                     <form onsubmit="cadastrarNovoProduto(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -473,7 +531,7 @@
 
                             <!-- CAMPOS DINÂMICOS INTELIGENTES -->
                             <div id="admin-campos-dinamicos" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
-                                <!-- Preenchido via JS conforme a categoria -->
+                                <!-- Preenchido via JS -->
                             </div>
 
                             <div>
@@ -497,7 +555,7 @@
                             </button>
                         </div>
 
-                        <!-- Pré-visualização Corrigida e Reativa -->
+                        <!-- Pré-visualização Reativa -->
                         <div class="lg:col-span-4">
                             <label class="block text-xs font-semibold text-gray-400 mb-2">Pré-visualização</label>
                             <div class="glass-card p-4 rounded-2xl border border-neutral-800 flex flex-col items-center justify-center space-y-3">
@@ -527,6 +585,32 @@
                     <div id="admin-lista-estoque" class="space-y-3">
                         <!-- Listagem dinâmica de estoque -->
                     </div>
+                </div>
+
+                <!-- TAB: PERSONALIZAR HOME -->
+                <div id="admin-tab-config" class="space-y-6" style="display: none;">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Personalizar Seção Inicial (Homepage)</h2>
+                        <p class="text-gray-400 text-xs">Altere os textos de destaque, fotos do carrossel principal e defina os produtos que aparecem no microcatálogo.</p>
+                    </div>
+
+                    <form onsubmit="salvarConfigHome(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Título do Microcatálogo (Ex: Itens em Destaque, Mais Vendidos, Novidades)</label>
+                            <input type="text" id="config-titulo-destaques" placeholder="Mais Vendidos da Semana" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Subtítulo do Microcatálogo</label>
+                            <input type="text" id="config-sub-destaques" placeholder="Itens em Destaque" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Links das Fotos do Carrossel Principal da Home (separados por vírgula)</label>
+                            <textarea id="config-fotos-home" rows="3" placeholder="iphone_laranja_frente_verso.png, iphone_grafite.png, samsung_azul.png" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20">
+                            <i class="fa-solid fa-floppy-disk text-xs mr-2"></i> Salvar Alterações da Homepage
+                        </button>
+                    </form>
                 </div>
 
             </div>
@@ -562,6 +646,7 @@
                 preco: 7499, 
                 exibirPreco: true,
                 status: "disponivel",
+                destaque: true,
                 cor: "Titânio Laranja",
                 memoria: "256GB",
                 mensagemZap: "Olá! Gostaria de comprar o iPhone 17 Pro Max visto no catálogo.",
@@ -576,6 +661,7 @@
                 preco: 4899, 
                 exibirPreco: true,
                 status: "disponivel",
+                destaque: true,
                 cor: "Preto",
                 memoria: "128GB",
                 mensagemZap: "Olá! Tenho interesse no iPhone 15 do catálogo.",
@@ -590,6 +676,7 @@
                 preco: 4599, 
                 exibirPreco: true,
                 status: "disponivel",
+                destaque: true,
                 cor: "Azul",
                 memoria: "256GB",
                 mensagemZap: "Olá! Gostaria de adquirir o Samsung Galaxy S24.",
@@ -604,6 +691,7 @@
                 preco: 899, 
                 exibirPreco: true,
                 status: "disponivel",
+                destaque: true,
                 bluetooth: "Sim (Bluetooth 5.1)",
                 potencia: "40W RMS",
                 mensagemZap: "Olá! Quero comprar a caixa de som JBL Charge 5.",
@@ -618,6 +706,7 @@
                 preco: 1599, 
                 exibirPreco: true,
                 status: "disponivel",
+                destaque: false,
                 bluetooth: "Sim (Chip H2)",
                 cancelamentoRuido: "Sim (Ativo)",
                 mensagemZap: "Olá! Gostaria de comprar os AirPods Pro 2.",
@@ -627,6 +716,12 @@
         ];
 
         let produtosGlobais = [];
+        let configHome = {
+            tituloDestaques: "Mais Vendidos da Semana",
+            subDestaques: "Itens em Destaque",
+            fotosCarrossel: ["iphone_laranja_frente_verso.png", "iphone_grafite.png", "samsung_azul.png"]
+        };
+        let indiceFotoHome = 0;
 
         function carregarProdutosDoBanco() {
             const dadosSalvos = localStorage.getItem('dl_importados_estoque');
@@ -640,10 +735,21 @@
                 produtosGlobais = [...produtosIniciais];
                 salvarProdutosNoBanco();
             }
+
+            const configSalva = localStorage.getItem('dl_importados_config_home');
+            if (configSalva) {
+                try {
+                    configHome = JSON.parse(configSalva);
+                } catch(e) {}
+            }
         }
 
         function salvarProdutosNoBanco() {
             localStorage.setItem('dl_importados_estoque', JSON.stringify(produtosGlobais));
+        }
+
+        function salvarConfigBanco() {
+            localStorage.setItem('dl_importados_config_home', JSON.stringify(configHome));
         }
 
         function mudarPagina(pagina) {
@@ -696,33 +802,54 @@
             input.value = v;
         }
 
-        // Popular Select de Categorias com base no Estoque Atual
-        function popularCategoriasFiltro() {
-            const select = document.getElementById('filtro-categoria');
-            if(!select) return;
-            
-            const catsFixas = [
-                {val: 'todos', nome: 'Todas Categorias'},
-                {val: 'iphones', nome: 'iPhones'},
-                {val: 'samsung', nome: 'Samsung'},
-                {val: 'audio', nome: 'Áudio'},
-                {val: 'acessorios', nome: 'Acessórios'},
-                {val: 'caixas', nome: 'Caixas de Som'}
-            ];
+        // Carrossel de Fotos na Home
+        function proximaFotoHome() {
+            if (!configHome.fotosCarrossel || configHome.fotosCarrossel.length === 0) return;
+            indiceFotoHome = (indiceFotoHome + 1) % configHome.fotosCarrossel.length;
+            const imgEl = document.getElementById('home-carrossel-img');
+            if (imgEl) {
+                imgEl.style.opacity = '0.3';
+                setTimeout(() => {
+                    imgEl.src = configHome.fotosCarrossel[indiceFotoHome].trim();
+                    imgEl.style.opacity = '1';
+                }, 200);
+            }
+        }
 
-            // Coletar categorias extras cadastradas
-            const catsAtuais = new Set(produtosGlobais.map(p => p.categoria));
-            let html = catsFixas.map(c => `<option value="${c.val}">${c.nome}</option>`).join('');
+        // Renderizar Microcatálogo (Itens em Destaque) na Homepage
+        function renderizarHomeDestaques() {
+            const container = document.getElementById('home-grid-destaques');
+            const titEl = document.getElementById('home-destaques-titulo');
+            const subEl = document.getElementById('home-destaques-subtitulo');
+            if(!container) return;
 
-            catsAtuais.forEach(cat => {
-                if(!['iphones', 'samsung', 'audio', 'acessorios', 'caixas'].includes(cat)) {
-                    html += `<option value="${cat}">${cat.charAt(0).toUpperCase() + cat.slice(1)}</option>`;
-                }
-            });
+            if (titEl) titEl.innerText = configHome.tituloDestaques || "Mais Vendidos da Semana";
+            if (subEl) subEl.innerText = configHome.subDestaques || "Itens em Destaque";
 
-            const valAtual = select.value;
-            select.innerHTML = html;
-            select.value = valAtual || 'todos';
+            // Pegar até 4 itens marcados como destaque ou os primeiros do estoque
+            let destaques = produtosGlobais.filter(p => p.status !== 'esgotado');
+            if (destaques.length > 4) destaques = destaques.slice(0, 4);
+
+            container.innerHTML = destaques.map((p, i) => `
+                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-orange-500/40 transition group cursor-pointer animate-in-fast" style="animation-delay: ${i * 0.05}s;" onclick="abrirDetalheProduto(${p.id})">
+                    <div class="h-44 flex items-center justify-center p-2 relative overflow-hidden">
+                        <img src="${p.imagens[0]}" alt="${p.nome}" class="max-h-full object-contain group-hover:scale-110 transition duration-500" onerror="this.src='iphone_laranja_frente_verso.png'">
+                    </div>
+                    <div class="space-y-3 pt-3">
+                        <div>
+                            <span class="text-xs text-orange-400 font-bold uppercase tracking-wider">${p.marca}</span>
+                            <h4 class="font-bold text-white text-sm group-hover:text-orange-300 transition">${p.nome}</h4>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            ${p.exibirPreco !== false ? `<span class="text-orange-400 font-extrabold text-base">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span>` : `<span class="text-gray-400 font-semibold text-xs italic">Preço sob consulta</span>`}
+                        </div>
+                        <button onclick="event.stopPropagation(); abrirDetalheProduto(${p.id})" class="w-full bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-800 hover:border-orange-500/50 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-eye text-orange-400"></i>
+                            <span>Ver Detalhes</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderizarProdutos(lista) {
@@ -895,24 +1022,34 @@
         function mudarTabAdmin(tab) {
             const btnAdicionar = document.getElementById('admin-tab-btn-adicionar');
             const btnEstoque = document.getElementById('admin-tab-btn-estoque');
+            const btnConfig = document.getElementById('admin-tab-btn-config');
             const secAdicionar = document.getElementById('admin-tab-adicionar');
             const secEstoque = document.getElementById('admin-tab-estoque');
+            const secConfig = document.getElementById('admin-tab-config');
+
+            [btnAdicionar, btnEstoque, btnConfig].forEach(b => {
+                if(b) b.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition";
+            });
+            [secAdicionar, secEstoque, secConfig].forEach(s => {
+                if(s) s.style.display = 'none';
+            });
 
             if (tab === 'adicionar') {
                 btnAdicionar.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition";
-                btnEstoque.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition";
                 secAdicionar.style.display = 'block';
-                secEstoque.style.display = 'none';
-            } else {
+            } else if (tab === 'estoque') {
                 btnEstoque.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition";
-                btnAdicionar.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-gray-400 border border-neutral-800 transition";
                 secEstoque.style.display = 'block';
-                secAdicionar.style.display = 'none';
                 renderizarListaEstoque();
+            } else if (tab === 'config') {
+                btnConfig.className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-orange-500/10 text-orange-400 border border-orange-500/30 transition";
+                secConfig.style.display = 'block';
+                document.getElementById('config-titulo-destaques').value = configHome.tituloDestaques || '';
+                document.getElementById('config-sub-destaques').value = configHome.subDestaques || '';
+                document.getElementById('config-fotos-home').value = configHome.fotosCarrossel ? configHome.fotosCarrossel.join(', ') : '';
             }
         }
 
-        // ATUALIZAÇÃO DOS CAMPOS DINÂMICOS E SUPORTE A NOVA CATEGORIA
         function atualizarCamposDinamicos() {
             const cat = document.getElementById('admin-categoria').value;
             const container = document.getElementById('admin-campos-dinamicos');
@@ -1064,7 +1201,6 @@
                 document.getElementById('admin-modal').classList.remove('hidden');
                 document.getElementById('admin-modal').classList.add('flex');
                 
-                // Popular select de categorias com as categorias atuais
                 const selectCat = document.getElementById('admin-categoria');
                 const categoriasExistentes = Array.from(new Set(produtosGlobais.map(p => p.categoria)));
                 let optionsHtml = `
@@ -1142,6 +1278,7 @@
                 preco,
                 exibirPreco,
                 status: 'disponivel',
+                destaque: true, // Novo produto vai para o microcatálogo automaticamente
                 cor,
                 memoria,
                 bluetooth,
@@ -1156,8 +1293,50 @@
             salvarProdutosNoBanco();
             popularCategoriasFiltro();
             renderizarProdutos(produtosGlobais);
+            renderizarHomeDestaques();
             fecharAdminModal();
-            alert('Produto cadastrado, salvo no banco de dados e adicionado ao catálogo com sucesso!');
+            alert('Produto cadastrado e adicionado ao catálogo e destaques com sucesso!');
+        }
+
+        function salvarConfigHome(e) {
+            e.preventDefault();
+            configHome.tituloDestaques = document.getElementById('config-titulo-destaques').value;
+            configHome.subDestaques = document.getElementById('config-sub-destaques').value;
+            const fotosStr = document.getElementById('config-fotos-home').value;
+            if(fotosStr) {
+                configHome.fotosCarrossel = fotosStr.split(',').map(s => s.trim());
+            }
+            salvarConfigBanco();
+            renderizarHomeDestaques();
+            alert('Homepage personalizada com sucesso!');
+            fecharAdminModal();
+        }
+
+        function popularCategoriasFiltro() {
+            const select = document.getElementById('filtro-categoria');
+            if(!select) return;
+            
+            const catsFixas = [
+                {val: 'todos', nome: 'Todas Categorias'},
+                {val: 'iphones', nome: 'iPhones'},
+                {val: 'samsung', nome: 'Samsung'},
+                {val: 'audio', nome: 'Áudio'},
+                {val: 'acessorios', nome: 'Acessórios'},
+                {val: 'caixas', nome: 'Caixas de Som'}
+            ];
+
+            const catsAtuais = new Set(produtosGlobais.map(p => p.categoria));
+            let html = catsFixas.map(c => `<option value="${c.val}">${c.nome}</option>`).join('');
+
+            catsAtuais.forEach(cat => {
+                if(!['iphones', 'samsung', 'audio', 'acessorios', 'caixas'].includes(cat)) {
+                    html += `<option value="${cat}">${cat.charAt(0).toUpperCase() + cat.slice(1)}</option>`;
+                }
+            });
+
+            const valAtual = select.value;
+            select.innerHTML = html;
+            select.value = valAtual || 'todos';
         }
 
         function renderizarListaEstoque() {
@@ -1177,8 +1356,11 @@
                         </div>
                     </div>
                     <div class="flex items-center space-x-2">
+                        <button onclick="alternarDestaqueEstoque(${p.id})" class="px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 ${p.destaque ? 'text-amber-400 font-bold' : 'text-gray-400'} border border-neutral-800 transition">
+                            ${p.destaque ? '★ Em Destaque' : '☆ Destacar'}
+                        </button>
                         <button onclick="alternarStatusEstoque(${p.id})" class="px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 ${p.status === 'esgotado' ? 'text-emerald-400' : 'text-amber-400'} border border-neutral-800 transition font-semibold">
-                            ${p.status === 'esgotado' ? 'Marcar Disponível' : 'Marcar Esgotado'}
+                            ${p.status === 'esgotado' ? 'Disponível' : 'Esgotado'}
                         </button>
                         <button onclick="excluirProdutoEstoque(${p.id})" class="p-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/25 transition border border-red-500/20" title="Excluir produto">
                             <i class="fa-solid fa-trash"></i>
@@ -1188,6 +1370,16 @@
             `).join('');
         }
 
+        function alternarDestaqueEstoque(id) {
+            const p = produtosGlobais.find(prod => prod.id === id);
+            if (p) {
+                p.destaque = !p.destaque;
+                salvarProdutosNoBanco();
+                renderizarListaEstoque();
+                renderizarHomeDestaques();
+            }
+        }
+
         function alternarStatusEstoque(id) {
             const p = produtosGlobais.find(prod => prod.id === id);
             if (p) {
@@ -1195,6 +1387,7 @@
                 salvarProdutosNoBanco();
                 renderizarListaEstoque();
                 renderizarProdutos(produtosGlobais);
+                renderizarHomeDestaques();
             }
         }
 
@@ -1204,14 +1397,28 @@
                 salvarProdutosNoBanco();
                 renderizarListaEstoque();
                 renderizarProdutos(produtosGlobais);
+                renderizarHomeDestaques();
             }
         }
 
+        // Executado ao carregar a página
         window.addEventListener('DOMContentLoaded', () => {
             carregarProdutosDoBanco();
             popularCategoriasFiltro();
             renderizarSubFiltros('todos');
             renderizarProdutos(produtosGlobais);
+            renderizarHomeDestaques();
+
+            // Splash Screen de Entrada (Animação da logo)
+            const splash = document.getElementById('splash-screen');
+            const splashBar = document.getElementById('splash-bar');
+            if(splash && splashBar) {
+                setTimeout(() => { splashBar.style.width = '100%'; }, 100);
+                setTimeout(() => {
+                    splash.classList.add('fade-out');
+                    setTimeout(() => splash.remove(), 600);
+                }, 1200);
+            }
 
             const hash = window.location.hash;
             const params = new URLSearchParams(window.location.search);
