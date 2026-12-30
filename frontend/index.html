@@ -64,7 +64,6 @@
             background: #ff6a00;
         }
 
-        /* ANIMAÇÕES DE ENTRADA SUAVES E OTIMIZADAS */
         .view-section {
             display: none;
             opacity: 0;
@@ -456,6 +455,11 @@
                         </div>
 
                         <div>
+                            <label class="block text-xs font-semibold text-gray-400 mb-1">Mensagem Personalizada para o WhatsApp (Ex: Olá, tenho interesse neste produto...)</label>
+                            <textarea id="admin-msg-zap" rows="2" placeholder="Deixe a mensagem personalizada que será enviada ao vendedor quando o cliente clicar em comprar este produto..." class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400 resize-none">Olá! Gostaria de adquirir este produto e tirar dúvidas.</textarea>
+                        </div>
+
+                        <div>
                             <label class="block text-xs font-semibold text-gray-400 mb-1">Imagens do Produto (Selecione do seu computador ou digite/cole os nomes)</label>
                             <input type="file" id="admin-file-input" multiple accept="image/*" onchange="tratarUploadFotos(event)" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-neutral-950 hover:file:bg-amber-300 cursor-pointer">
                             <input type="text" id="admin-imgs" placeholder="iphone_laranja_frente_verso.png ou fotos carregadas" required class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
@@ -513,6 +517,7 @@
                 categoria: "iphones", 
                 preco: 7499, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Gostaria de comprar o iPhone 17 Pro Max visto no catálogo. Qual a disponibilidade?",
                 imagens: ["iphone_laranja_frente_verso.png", "iphone_prata_roxo.png", "iphone_grafite.png", "samsung_azul.png"], 
                 descricao: "O iPhone 17 Pro Max chega com um design ainda mais sofisticado, desempenho incomparável e câmera de nível profissional. Ideal para quem busca o máximo em tecnologia, velocidade e qualidade." 
             },
@@ -523,6 +528,7 @@
                 categoria: "iphones", 
                 preco: 4899, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Tenho interesse no iPhone 15 do catálogo. Gostaria de mais detalhes.",
                 imagens: ["iphone_grafite.png", "iphone_prata_roxo.png", "iphone_laranja_frente_verso.png"], 
                 descricao: "128GB • Preto com acabamento fosco premium, chip A16 Bionic e ilha dinâmica." 
             },
@@ -533,6 +539,7 @@
                 categoria: "samsung", 
                 preco: 4599, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Gostaria de adquirir o Samsung Galaxy S24 do site.",
                 imagens: ["samsung_azul.png", "smartwatch.png"], 
                 descricao: "256GB • Galaxy AI integrado para traduções em tempo real e fotos incríveis." 
             },
@@ -543,6 +550,7 @@
                 categoria: "caixas", 
                 preco: 899, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Quero comprar a caixa de som JBL Charge 5.",
                 imagens: ["caixa_som_portatil.png", "caixa_som_compacta.png"], 
                 descricao: "Som potente para curtir em qualquer lugar com bateria de longa duração e prova d'água." 
             },
@@ -553,6 +561,7 @@
                 categoria: "audio", 
                 preco: 1599, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Gostaria de comprar os AirPods Pro 2.",
                 imagens: ["fone_sem_fio_branco.png", "smartwatch.png"], 
                 descricao: "Cancelamento ativo de ruído, áudio espacial personalizado e estojo com alto-falante." 
             },
@@ -563,6 +572,7 @@
                 categoria: "caixas", 
                 preco: 699, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Tenho interesse na JBL Flip 6.",
                 imagens: ["caixa_som_compacta.png", "caixa_som_portatil.png"], 
                 descricao: "Som incrível e compacto para acompanhar você em todas as aventuras." 
             },
@@ -573,6 +583,7 @@
                 categoria: "acessorios", 
                 preco: 499, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Gostaria de comprar o Smartwatch Series 9.",
                 imagens: ["smartwatch.png", "fone_sem_fio_branco.png"], 
                 descricao: "GPS integrado, tela avançada de alta luminosidade e monitoramento completo de saúde." 
             },
@@ -583,6 +594,7 @@
                 categoria: "acessorios", 
                 preco: 149, 
                 exibirPreco: true,
+                mensagemZap: "Olá! Quero adquirir o Carregador Turbo 20W.",
                 imagens: ["carregador_usb_c.png"], 
                 descricao: "Carregador rápido USB-C 20W original com proteção contra superaquecimento." 
             }
@@ -614,7 +626,9 @@
         function renderizarProdutos(lista) {
             const grid = document.getElementById('grid-produtos');
             if(!grid) return;
-            grid.innerHTML = lista.map((p, i) => `
+            grid.innerHTML = lista.map((p, i) => {
+                const msgZap = p.mensagemZap || `Olá! Gostaria de adquirir o produto: ${p.nome}`;
+                return `
                 <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-orange-500/40 transition group cursor-pointer animate-in-fast" style="animation-delay: ${i * 0.05}s;" onclick="abrirDetalheProduto(${p.id})">
                     <div class="h-48 flex items-center justify-center p-2 relative overflow-hidden">
                         <img src="${p.imagens[0]}" alt="${p.nome}" class="max-h-full object-contain group-hover:scale-110 transition duration-500">
@@ -633,13 +647,13 @@
                                 <i class="fa-solid fa-eye text-orange-400"></i>
                                 <span>Ver Detalhes</span>
                             </button>
-                            <a href="https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent('Olá! Gostaria de consultar sobre o produto: ' + p.nome)}" target="_blank" onclick="event.stopPropagation()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 p-2.5 rounded-xl transition flex items-center justify-center">
+                            <a href="https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent(msgZap)}" target="_blank" onclick="event.stopPropagation()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 p-2.5 rounded-xl transition flex items-center justify-center" title="Falar no WhatsApp">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
                             </a>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;}).join('');
         }
 
         function filtrarProdutos(cat, event) {
@@ -679,7 +693,8 @@
                 `;
             }
 
-            document.getElementById('detalhe-btn-zap').href = `https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent('Olá! Gostaria de consultar sobre o produto: ' + produto.nome)}`;
+            const msgZap = produto.mensagemZap || `Olá! Gostaria de adquirir o produto: ${produto.nome}`;
+            document.getElementById('detalhe-btn-zap').href = `https://api.whatsapp.com/send?phone=5599981958790&text=${encodeURIComponent(msgZap)}`;
 
             // Imagem Principal
             const imgPrincipal = document.getElementById('detalhe-img-principal');
@@ -756,7 +771,7 @@
 
         function abrirAdminModal() {
             const senha = prompt("Digite a senha de administrador:");
-            if (senha === "dl1234") {
+            if (senha === "dl301226") {
                 document.getElementById('admin-modal').classList.remove('hidden');
                 document.getElementById('admin-modal').classList.add('flex');
             } else if (senha !== null) {
@@ -808,6 +823,7 @@
             const exibirPreco = document.getElementById('admin-exibir-preco').checked;
             const preco = exibirPreco ? parseFloat(document.getElementById('admin-preco').value) : 0;
             const descricao = document.getElementById('admin-desc').value;
+            const mensagemZap = document.getElementById('admin-msg-zap').value.trim() || `Olá! Gostaria de adquirir o produto: ${nome}`;
             const imgsInput = document.getElementById('admin-imgs').value;
             const imagens = imgsInput ? imgsInput.split(',').map(s => s.trim()) : ['iphone_laranja_frente_verso.png'];
 
@@ -818,6 +834,7 @@
                 categoria,
                 preco,
                 exibirPreco,
+                mensagemZap,
                 imagens,
                 descricao
             };
@@ -847,7 +864,7 @@
             if (hash === '#admin' || params.get('admin') === 'true') {
                 setTimeout(() => {
                     const senha = prompt("URL de Admin detectada. Digite a senha de administrador:");
-                    if (senha === "dl1234") {
+                    if (senha === "dl301226") {
                         document.getElementById('admin-modal').classList.remove('hidden');
                         document.getElementById('admin-modal').classList.add('flex');
                     } else if (senha !== null) {
