@@ -471,9 +471,9 @@
                                 </div>
                             </div>
 
-                            <!-- CAMPOS DINÂMICOS COM PRÉ-DEFINIÇÕES E OPÇÃO DE ADICIONAR OUTRA -->
+                            <!-- CAMPOS DINÂMICOS INTELIGENTES -->
                             <div id="admin-campos-dinamicos" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
-                                <!-- Gerado dinamicamente -->
+                                <!-- Preenchido via JS conforme a categoria -->
                             </div>
 
                             <div>
@@ -492,7 +492,7 @@
                                 <input type="text" id="admin-imgs" oninput="atualizarPreviewAdmin()" placeholder="iphone_laranja_frente_verso.png, foto2.png" required class="w-full mt-2 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             </div>
 
-                            <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20">
+                            <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 cursor-pointer">
                                 <i class="fa-solid fa-plus text-xs mr-2"></i> Cadastrar Produto no Estoque
                             </button>
                         </div>
@@ -628,7 +628,6 @@
 
         let produtosGlobais = [];
 
-        // Carregar do Banco de Dados Local (LocalStorage) ou usar predefinições se vazio
         function carregarProdutosDoBanco() {
             const dadosSalvos = localStorage.getItem('dl_importados_estoque');
             if (dadosSalvos) {
@@ -693,7 +692,6 @@
             input.value = v;
         }
 
-        // Renderizar Produtos no Catálogo
         function renderizarProdutos(lista) {
             const grid = document.getElementById('grid-produtos');
             if(!grid) return;
@@ -881,7 +879,6 @@
             }
         }
 
-        // ATUALIZAÇÃO DOS CAMPOS DINÂMICOS COM PRÉ-DEFINIÇÕES SELECIONÁVEIS + BOTÃO "OUTRO"
         function atualizarCamposDinamicos() {
             const cat = document.getElementById('admin-categoria').value;
             const container = document.getElementById('admin-campos-dinamicos');
@@ -952,6 +949,18 @@
             }
         }
 
+        function verificarOutraMarcaSelect(select) {
+            const input = document.getElementById('admin-marca-input');
+            if (select.value === 'outro') {
+                input.style.display = 'block';
+                input.required = true;
+                input.focus();
+            } else {
+                input.style.display = 'none';
+                input.required = false;
+            }
+        }
+
         function togglePrecoInput(checkbox) {
             const precoInput = document.getElementById('admin-preco');
             if (checkbox.checked) {
@@ -966,7 +975,6 @@
             }
         }
 
-        // ATUALIZAÇÃO EM TEMPO REAL DA PRÉ-VISUALIZAÇÃO (CORRIGIDA PARA CARREGAR FOTO CORRETA)
         function atualizarPreviewAdmin() {
             const nome = document.getElementById('admin-nome').value || 'Ex: iPhone 13 Pro';
             const exibirPreco = document.getElementById('admin-exibir-preco').checked;
@@ -989,19 +997,20 @@
             }
         }
 
-        // SUPORTE A MÚLTIPLAS FOTOS (VIA UPLOAD OU DIGITAÇÃO)
         function tratarUploadFotos(event) {
             const files = event.target.files;
             if (files && files.length > 0) {
                 let fileNames = [];
                 for (let i = 0; i < files.length; i++) {
-                    // Se o navegador der o caminho completo ou nome, usamos a URL temporária ou o nome
-                    const urlTemp = URL.createObjectURL(files[i]);
-                    fileNames.push(urlTemp);
+                    // Como as imagens locais em blob não persistem se o app reiniciar, vamos usar os nomes dos arquivos enviados
+                    fileNames.push(files[i].name);
                 }
                 const caminhoCompleto = fileNames.join(', ');
                 document.getElementById('admin-imgs').value = caminhoCompleto;
-                document.getElementById('admin-preview-img').src = fileNames[0];
+                
+                // Gerar URL temporária para o preview imediato
+                const urlTemp = URL.createObjectURL(files[0]);
+                document.getElementById('admin-preview-img').src = urlTemp;
             }
         }
 
@@ -1025,7 +1034,12 @@
         function cadastrarNovoProduto(e) {
             e.preventDefault();
             const nome = document.getElementById('admin-nome').value;
-            const marca = document.getElementById('admin-marca').value;
+            
+            let marca = document.getElementById('admin-marca-select').value;
+            if (marca === 'outro') {
+                marca = document.getElementById('admin-marca-input').value.trim();
+            }
+
             const categoria = document.getElementById('admin-categoria').value;
             const exibirPreco = document.getElementById('admin-exibir-preco').checked;
             const preco = exibirPreco ? parseFloat(document.getElementById('admin-preco').value) : 0;
@@ -1072,7 +1086,7 @@
             };
 
             produtosGlobais.unshift(novoProduto);
-            salvarProdutosNoBanco(); // SALVA NO BANCO DE DADOS LOCAL PERSISTENTE
+            salvarProdutosNoBanco();
             renderizarProdutos(produtosGlobais);
             fecharAdminModal();
             alert('Produto cadastrado, salvo no banco de dados e adicionado ao catálogo com sucesso!');
@@ -1091,19 +1105,7 @@
                         <img src="${p.imagens[0]}" alt="${p.nome}" class="w-12 h-12 object-contain bg-neutral-900 rounded-xl p-1" onerror="this.src='iphone_laranja_frente_verso.png'">
                         <div>
                             <span class="font-bold text-white block">${p.nome}</span>
-                            <span class="text-gray-400">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})} • <strong class="${p.status === 'esgotado' ? 'text-red-400' : 'text-emerald-400'}">${p.status === 'esgotado' ? 'Esgotado' : 'Disponível'}</strong></span>
-                        </div>
-                    </div>
-                    <div class="flex items-center space-x-2">
-                        <button onclick="alternarStatusEstoque(${p.id})" class="px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 ${p.status === 'esgotado' ? 'text-emerald-400' : 'text-amber-400'} border border-neutral-800 transition font-semibold">
-                            ${p.status === 'esgotado' ? 'Marcar Disponível' : 'Marcar Esgotado'}
-                        </button>
-                        <button onclick="excluirProdutoEstoque(${p.id})" class="p-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/25 transition border border-red-500/20" title="Excluir produto">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                            <span class="text-gray-400">R$ ${Number(p.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})} • <strong class="${p.status === 'esgotado' ? 'text-red-400' : 'text-emerald-400'}">${p.status === 'esgotado' ? 'Esgotado' : 'Disponível'}</strong>`;
         }
 
         function alternarStatusEstoque(id) {
@@ -1126,7 +1128,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            carregarProdutosDoBanco(); // CARREGA DO BANCO DE DADOS AO ABRIR O SITE
+            carregarProdutosDoBanco();
             renderizarSubFiltros('todos');
             renderizarProdutos(produtosGlobais);
 
